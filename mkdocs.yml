@@ -3,7 +3,7 @@ site_description: Regression uncertainty quantification with tested guarantees
 site_url: https://daneshselwal.github.io/reguq/
 repo_url: https://github.com/DaneshSelwal/reguq
 repo_name: DaneshSelwal/reguq
-edit_uri: edit/main/docs/
+edit_uri: edit/v1.1.0/docs/
 copyright: MIT License
 
 theme:
@@ -88,5 +88,6 @@ nav:
       - reguq.reporting: api/reporting.md
   - Audit of v1.2 notebooks: audit/notebooks-v1.2.md
   - Bibliography: bibliography.md
+  - Credits and licenses: credits.md
   - Changelog: changelog.md
   - Contributing: contributing.md

@@ -1,20 +1,34 @@
 # reguq — regression uncertainty quantification with tested guarantees
 
+[![Release](https://img.shields.io/github/v/release/DaneshSelwal/reguq?sort=semver)](https://github.com/DaneshSelwal/reguq/releases)
+[![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-daneshselwal.github.io%2Freguq-informational)](https://daneshselwal.github.io/reguq/)
+[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-261230)](https://github.com/astral-sh/ruff)
+[![Typed: mypy](https://img.shields.io/badge/typed-mypy-2a6db2)](https://mypy-lang.org/)
+
 `reguq` turns any scikit-learn style regressor into one that outputs **prediction intervals** or
 full **predictive distributions**. It implements conformal prediction, quantile regression and
 probabilistic regression as the original papers define them, and checks the guarantees they claim
 with Monte-Carlo tests.
 
-> **Status:** `1.0.0.dev0`, under active development on the `v1.0-rewrite` branch. Not yet on PyPI.
-> v1.0 replaces the 0.2 code, whose methods had the problems documented in
-> [`docs/audit/notebooks-v1.2.md`](docs/audit/notebooks-v1.2.md).
+📖 **Documentation: <https://daneshselwal.github.io/reguq/>**, covering the
+[installation](https://daneshselwal.github.io/reguq/guide/installation/), a
+[quick start](https://daneshselwal.github.io/reguq/guide/quickstart/), the theory of every method,
+the [API reference](https://daneshselwal.github.io/reguq/api/conformal/),
+[reproducing the benchmark notebooks](https://daneshselwal.github.io/reguq/guide/benchmark/) and
+[credits](https://daneshselwal.github.io/reguq/credits/).
+
+> **Status:** `1.1.0` ([release notes](CHANGELOG.md)). Install it from GitHub for now; PyPI
+> publishing is set up but not yet enabled. Version 1.x replaces the 0.2 code, whose methods had the
+> problems documented in [`docs/audit/notebooks-v1.2.md`](docs/audit/notebooks-v1.2.md).
 
 ## Install
 
 ```bash
-pip install "git+https://github.com/DaneshSelwal/reguq@v1.0-rewrite"                    # core: numpy, scipy, pandas, scikit-learn
-pip install "reguq[boosting,ngboost,tuning] @ git+https://github.com/DaneshSelwal/reguq@v1.0-rewrite"
-pip install "reguq[all] @ git+https://github.com/DaneshSelwal/reguq@v1.0-rewrite"       # everything, incl. torch
+pip install "git+https://github.com/DaneshSelwal/reguq@v1.1.0"                    # core: numpy, scipy, pandas, scikit-learn
+pip install "reguq[boosting,ngboost,tuning] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
+pip install "reguq[all] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"       # everything, incl. torch
 ```
 
 `import reguq` never imports torch or any boosting backend. Each backend is loaded only by the

@@ -8,9 +8,15 @@ cell by cell with one run through the notebooks.
 ## Install
 
 ```bash
-pip install "reguq[benchmark]"          # tree models, MAPIE/PUNCC-free conformal stages
-pip install "reguq[benchmark-torch]"    # + CARD, ACP, HCM, AlphaNet, PGBM, TabNet
+pip install "reguq[benchmark] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
+pip install "reguq[benchmark,benchmark-torch] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"  # + CARD, ACP, HCM, AlphaNet, PGBM, TabNet
 ```
+
+This is everything. Code that the notebooks downloaded or installed from git is included in
+reguq (`reguq._vendor`): the OptunaHub AutoSampler, Treeffuser, IBUG and Uncertainty Toolbox, each at
+the exact version the notebooks used and with its own license (see
+[`VENDORED.md`](https://github.com/DaneshSelwal/reguq/blob/v1.1.0/src/reguq/_vendor/VENDORED.md)).
+MAPIE and PUNCC are not needed: notebook 5's intervals are re-implemented.
 
 The `benchmark` extra pins the versions the notebooks ran with on Kaggle (numpy 2.1.3,
 scikit-learn 1.6.1, lightgbm 4.6.0, xgboost 3.1.2, catboost 1.2.8, gpboost 1.6.1, ngboost 0.5.8).
@@ -18,28 +24,21 @@ scikit-learn 1.6.1, lightgbm 4.6.0, xgboost 3.1.2, catboost 1.2.8, gpboost 1.6.1
 On macOS, pgbm has to be compiled with OpenMP from Homebrew:
 `CPPFLAGS="-Xpreprocessor -fopenmp -I$(brew --prefix libomp)/include" LDFLAGS="-L$(brew --prefix libomp)/lib -lomp" pip install pgbm==2.2.0`.
 
-Notebook 3's Treeffuser and IBUG are not on PyPI. Install them the way the notebook's Kaggle branch does
-(`--no-deps`, so their old pins do not downgrade numpy or scikit-learn):
-
-```bash
-pip install --no-deps git+https://github.com/DaneshSelwal/treeffuser.git    # tested at 9717581
-pip install jaxtyping einops ml-collections
-pip install --no-deps git+https://github.com/jjbrophy47/ibug.git            # tested at 3d2357c
-pip install --no-deps uncertainty-toolbox==0.1.0 && pip install shapely
-```
-
 ## Run
 
 ```bash
-python -m reguq.benchmark DATA_DIR OUT_DIR                      # every stage, the seven core models
+python -m reguq.benchmark DATA_DIR OUT_DIR                      # notebooks 2-8, the seven core models
 python -m reguq.benchmark DATA_DIR OUT_DIR --stages nb5,nb6 --models LightGBM,XGBoost
+python -m reguq.benchmark DATA_DIR OUT_DIR --stages nb1,nb2,nb3,nb4,nb5,nb6,nb7,nb8   # tune first
 ```
 
-`DATA_DIR` holds `train.csv` and `test.csv` (the target is the last column) and notebook 1's
-`best_params.pkl` or `best_params.json`.
+`DATA_DIR` holds `train.csv` and `test.csv` (the target is the last column). Without `nb1`, it also
+needs notebook 1's `best_params.pkl` or `best_params.json`. With `nb1`, the tuning runs first and the
+later stages use its results.
 
 | Stage | Notebook | Output folder |
 |---|---|---|
+| `nb1` | Optuna AutoSampler tuning: 10 models × 8 pruners × 50 trials, 5-fold CV (about 100 min on Kaggle CPU for Concrete) | `hyperparameter_tuning/` |
 | `nb2` | Quantile regression | `quantile_regression/` |
 | `nb3` | Probabilistic distributions (NGBoost, PGBM, Treeffuser, IBUG) | `probabilistic_distribution/` |
 | `nb4` | CARD | `probabilistic_distribution_card/` |
@@ -47,6 +46,19 @@ python -m reguq.benchmark DATA_DIR OUT_DIR --stages nb5,nb6 --models LightGBM,XG
 | `nb6` | NexCP, online CP, MFCS, COP, Extreme CP, AlphaNet | `conformal_predictions_nexcp_adaptivecp_mfcs/` |
 | `nb7` | Adaptive coverage policies | `conformal_predictions_adaptive_coverage_policies/` |
 | `nb8` | Hyperspherical confidence mapping | `hyperspherical_confidence_mapping_hcm/` |
+
+## On Kaggle
+
+In a Kaggle notebook with internet enabled:
+
+```python
+!pip install -q "reguq[benchmark,benchmark-torch] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
+from reguq.benchmark.run import run
+run("/kaggle/input/my-data", "/kaggle/working/out", stages=["nb2", "nb5"], target_label="My target")
+```
+
+Kaggle runs on Linux x86_64, the platform the stored notebook outputs come from, so every model
+that is "exact on Linux x86_64" below reproduces exactly there.
 
 ## How parity is achieved
 

@@ -78,7 +78,7 @@ Homepage = "https://github.com/DaneshSelwal/reguq"
 Repository = "https://github.com/DaneshSelwal/reguq"
 Issues = "https://github.com/DaneshSelwal/reguq/issues"
 Documentation = "https://daneshselwal.github.io/reguq/"
-Changelog = "https://github.com/DaneshSelwal/reguq/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/DaneshSelwal/reguq/blob/v1.1.0/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = { attr = "reguq._version.__version__" }

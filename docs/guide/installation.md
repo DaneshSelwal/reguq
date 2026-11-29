@@ -1,6 +1,7 @@
 # Installation
 
-reguq needs Python ≥ 3.10.
+reguq needs Python ≥ 3.10. Installing from source compiles one small C extension (for the vendored
+IBUG); without a C compiler the install still succeeds and only IBUG is unavailable.
 
 ```bash
 pip install "git+https://github.com/DaneshSelwal/reguq"          # core
@@ -24,7 +25,10 @@ install.
 | `torch` | torch | `CARDRegressor`, `HCMRegressor`, ACP with `policy="mlp"` |
 | `tabnet` | pytorch-tabnet, torch | `TabNetRegressor` |
 | `qrf` | quantile-forest | `QuantileForestRegressor` (install a quantile-forest release built for your scikit-learn; 1.5 needs scikit-learn ≥ 1.9) |
-| `treeffuser` | treeffuser | `TreeffuserRegressor` |
+| `treeffuser` | jaxtyping, einops, ml-collections, tqdm, lightgbm | `TreeffuserRegressor` (Treeffuser itself is included in reguq) |
+| `ibug` | shapely, matplotlib, joblib | IBUG (included in reguq; its C extension is compiled at install time) |
+| `benchmark` | the v2.0 notebooks' exact versions of numpy, scikit-learn, the boosting libraries, optuna, interpret, … | [reproducing the benchmark notebooks](benchmark.md) |
+| `benchmark-torch` | torch 2.9.0, pgbm 2.2.0, pytorch-tabnet2 4.5.3 | the torch-based notebook stages (CARD, ACP, HCM, AlphaNet, PGBM, TabNet) |
 | `tuning` | optuna, optunahub | `reguq.tuning`, pipeline tuning |
 | `report` | matplotlib, openpyxl, XlsxWriter, PyYAML | `reguq.reporting`, YAML configs |
 | `mapie`, `puncc` | mapie, puncc | cross-checking against other libraries |

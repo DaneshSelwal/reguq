@@ -27,6 +27,13 @@ lower_upper = cp.predict_interval(X_test, alpha=0.1)   # (n, 2), >= 90 % coverag
 | [Quantile regression](methods/quantile.md) | boosted/linear quantiles + rearrangement, QRF, TabNet | none alone; wrap in CQR |
 | [Probabilistic](methods/probabilistic.md) | NGBoost, PGBM, IBUG, CARD, HCM, Treeffuser | model-based; conformalize via `StdEstimator` |
 
+## Reproducing the benchmark study
+
+`python -m reguq.benchmark DATA_DIR OUT_DIR` runs the eight notebooks of the
+[Regression-UQ-Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark) study on any
+dataset and writes the same Excel workbooks. See
+[Reproducing the benchmark notebooks](guide/benchmark.md).
+
 ## Design principles
 
 1. **The test set is touched once.** Tuning uses cross-validation on the training data, and

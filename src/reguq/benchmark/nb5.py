@@ -285,15 +285,16 @@ def puncc_strategies(
     split = (sp, sp - q, sp + q)
 
     # CVPlus (each fold gets a deep copy of the model as left by SplitCP)
-    lo_all, hi_all = [], []
+    lo_parts: list[np.ndarray] = []
+    hi_parts: list[np.ndarray] = []
     for tr, ca in KFold(5, shuffle=True, random_state=0).split(np.arange(n)):
         m = copy.deepcopy(model)
         m.fit(_rows(X_train, tr), y[tr])
         r = np.abs(y[ca] - _pred(m, _rows(X_train, ca)))
         p = _pred(m, X_test)[:, None]
-        lo_all.append(p - r[None, :])
-        hi_all.append(p + r[None, :])
-    lo_all, hi_all = np.concatenate(lo_all, axis=1), np.concatenate(hi_all, axis=1)
+        lo_parts.append(p - r[None, :])
+        hi_parts.append(p + r[None, :])
+    lo_all, hi_all = np.concatenate(lo_parts, axis=1), np.concatenate(hi_parts, axis=1)
     level = (1 - alpha) * (1 + 1 / n)
     cvplus = (
         -np.quantile(-lo_all, level, axis=1, method="inverted_cdf"),

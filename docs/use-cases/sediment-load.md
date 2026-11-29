@@ -1,6 +1,6 @@
 # Use case: daily sediment load
 
-Notebook: [`examples/use_cases/sediment_load.ipynb`](https://github.com/DaneshSelwal/reguq/blob/main/examples/use_cases/sediment_load.ipynb)
+Notebook: [`examples/use_cases/sediment_load.ipynb`](https://github.com/DaneshSelwal/reguq/blob/v1.1.0/examples/use_cases/sediment_load.ipynb)
 
 ## Problem
 
