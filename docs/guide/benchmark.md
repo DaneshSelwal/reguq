@@ -53,9 +53,14 @@ In a Kaggle notebook with internet enabled:
 
 ```python
 !pip install -q "reguq[benchmark,benchmark-torch] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
+!pip uninstall -y -q torchaudio torchvision   # Kaggle's copies are built for its own torch, not 2.9.0
 from reguq.benchmark.run import run
 run("/kaggle/input/my-data", "/kaggle/working/out", stages=["nb2", "nb5"], target_label="My target")
 ```
+
+The `pip uninstall` line matters. reguq pins torch 2.9.0, and Kaggle's preinstalled torchaudio and
+torchvision are built for Kaggle's torch version. reguq needs neither, but a torch library that probes
+for torchaudio then fails with `OSError: Could not load this library: .../_torchaudio.abi3.so`.
 
 Kaggle runs on Linux x86_64, the platform the stored notebook outputs come from, so every model
 that is "exact on Linux x86_64" below reproduces exactly there.
