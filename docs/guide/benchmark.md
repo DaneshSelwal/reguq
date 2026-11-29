@@ -62,6 +62,9 @@ The `pip uninstall` line matters. reguq pins torch 2.9.0, and Kaggle's preinstal
 torchvision are built for Kaggle's torch version. reguq needs neither, but a torch library that probes
 for torchaudio then fails with `OSError: Could not load this library: .../_torchaudio.abi3.so`.
 
+Use a **CPU** session to compare with the stored results. They were computed on CPU: on a T4 GPU,
+CARD and HCM drift by about 1e-6 to 1e-5, while on CPU they match exactly.
+
 Kaggle runs on Linux x86_64, the platform the stored notebook outputs come from, so every model
 that is "exact on Linux x86_64" below reproduces exactly there.
 
