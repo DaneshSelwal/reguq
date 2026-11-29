@@ -95,6 +95,13 @@ Why the non-exact cases differ:
 - **XGBoost:** its subsampling random stream differs between C++ standard libraries.
 - **CatBoost, GradientBoosting and NGBoost:** floating-point rounding differs between CPU types, which
   changes which of two equally good tree splits wins.
+- **NGBoost:** not reproducible, not even by the notebook itself. Its default base learner is a
+  `DecisionTreeRegressor` with `random_state=None`, so equally good splits are broken at random, and
+  `random_state=42` on `NGBRegressor` does not fix them. On the EWQI dataset (47 training rows), two fits
+  with identical settings in the same Kaggle session gave predictions up to 38 apart; with a seeded base tree
+  they were identical. NGBoost, and CARD built on NGBoost, is therefore compared statistically on every
+  platform. To make your own runs repeatable, pass
+  `Base=DecisionTreeRegressor(criterion="friedman_mse", max_depth=3, random_state=0)`.
 - **TabNet:** starts from identical weights and the same epoch-0 loss, then drifts from epoch 1 and ends far
   apart after 100 epochs. Its tests run on Linux x86_64 only.
 - **Treeffuser:** its diffusion sampler amplifies tiny float differences in the tree score model. With LightGBM
