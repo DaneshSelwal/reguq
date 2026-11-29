@@ -83,6 +83,34 @@ that is "exact on Linux x86_64" below reproduces exactly there.
 
 `tests/parity` compares the library with the stored Concrete outputs of the notebooks.
 
+### Measured on Kaggle (Linux x86_64, CPU), 2026-11-29
+
+Every workbook written by reguq 1.1.0 against the stored v2.0 notebook outputs, on two datasets: water
+quality EWQI (47 training rows) and pile (81). "Exact" means the same sheets, and every numeric value
+equal (relative difference 0, at most 1e-15).
+
+| Notebook | EWQI | Pile |
+|---|---|---|
+| 1 Tuning | workbook layout identical (14 and 30 sheets); 51-62 of 80 (model, pruner) choices identical between runs | layout identical; 57 of 80 identical |
+| 2 Quantile regression | 9/9 exact | 9/9 exact |
+| 3 Probabilistic | IBUG exact; PGBM within 0.5 % | IBUG exact; PGBM within 0.1 % |
+| 4 CARD | 8/9 exact | 8/9 exact |
+| 5 MAPIE / PUNCC | 8/9 exact | 8/9 exact |
+| 6 NexCP / online CP | 8/9 exact | 8/9 exact |
+| 7 ACP | 9/9 exact | 9/9 exact |
+| 8 HCM | exact | exact |
+
+What is not exact, and why:
+
+- **NGBoost** is not reproducible, not even by the notebook itself (see below), and neither are the
+  NGBoost rows of notebooks 3 to 6.
+- **Treeffuser** uses a stochastic sampler.
+- **Notebook 1:** the HyperbandPruner studies are unnamed, so Optuna names them `no-name-<uuid4>`, and
+  Hyperband assigns trials to brackets by a hash of that name. Their result therefore changes on every
+  run. NGBoost's tuning is also affected, and some Random Forest and TabNet choices differ.
+
+### Earlier measurement: Concrete on macOS arm64
+
 Parity on Concrete, measured on macOS arm64 against the Kaggle (Linux x86_64) outputs:
 
 | Level | What |
