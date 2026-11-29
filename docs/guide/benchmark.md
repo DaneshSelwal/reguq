@@ -105,6 +105,11 @@ What is not exact, and why:
 - **NGBoost** is not reproducible, not even by the notebook itself (see below), and neither are the
   NGBoost rows of notebooks 3 to 6.
 - **Treeffuser** uses a stochastic sampler.
+- **PGBM, notebook 6, scour:** reguq is deterministic here (two runs were identical), but the base PGBM
+  prediction differs from the stored one on 1 of 78 test rows, and the conformal intervals built on it
+  differ by up to 6.5 %. The notebook runs PGBM on `cuda` whenever a GPU is present, and EWQI and pile match
+  exactly on CPU, so these stored results were probably computed on a GPU. This is not yet confirmed: no GPU
+  run had been done when this was written.
 - **GPBoost** (scour, notebook 5) is not fully deterministic between runs either: two runs of the same code
   differed by 5.5e-3 in `y_pred`. One run matched the stored predictions exactly. Its J+aB intervals were
   within 1.2e-3 on 4 to 10 of 78 rows.
