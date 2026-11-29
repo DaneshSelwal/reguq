@@ -2,8 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-11-29
+
+Reproduces the v2.0 notebook analysis as a library, runnable locally and on Kaggle.
+
+### Added
+- `reguq.benchmark`: runs notebooks 1-8 of the Regression Uncertainty Quantification Analysis on any
+  dataset folder (`python -m reguq.benchmark DATA_DIR OUT_DIR [--stages nb1,...] [--models ...]`),
+  writing the notebooks' Excel workbooks. The notebooks' function cells are ported verbatim
+  (`_nb*_core.py`); MAPIE 0.6 and PUNCC 0.8 intervals are re-implemented (`nb5`).
+- Notebook 1 (Optuna AutoSampler tuning): 10 models x 8 pruners x 50 trials, 5-fold CV; writes
+  `best_params.pkl/json`, which the later stages use.
+- Vendored third-party code in `reguq._vendor` (OptunaHub AutoSampler, Treeffuser, IBUG,
+  Uncertainty Toolbox), each with its license; `THIRD_PARTY_NOTICES.md`.
+- Extras `benchmark` and `benchmark-torch` pin the notebooks' package versions; new extra `ibug`.
+- Parity tests (`tests/parity/`, marker `parity`) against the stored Concrete outputs; a manual
+  workflow `parity.yml` runs them on Linux x86_64.
+- Benchmark guide (`docs/guide/benchmark.md`).
+
+### Changed
+- `TreeffuserRegressor` uses the vendored Treeffuser (needs `jaxtyping`, `einops`).
+- The default CI test jobs skip the `parity` tests.
+- Removed the committed `build/` output and `Data_folder` from the repository.
+
 ## [1.0.0.dev0] - unreleased (branch `v1.0-rewrite`)
 Complete rewrite of the UQ core. See `docs/audit/notebooks-v1.2.md` for why.
+
+### Removed
+- `Data_folder/` (copies of the v1.2 notebooks with empty placeholder Excel files) and the
+  accidentally committed `build/` directory. The v1.2 notebooks live in
+  `Regression_Uncertainty_Quantification_Analysis`; the audit is in `docs/audit/`.
 
 ### Changed
 - Core install is numpy/scipy/pandas/scikit-learn only; all backends are extras with `>=` bounds.

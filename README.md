@@ -97,6 +97,23 @@ reported with its error message; it is never silently replaced by another method
 - [Daily sediment load](examples/use_cases/sediment_load.ipynb): a time series with a regime change;
   6 tuned models × 14 methods ([results](docs/use-cases/sediment-load.md)).
 
+## Reproducing the v2.0 notebook analysis
+
+`reguq.benchmark` runs the eight notebooks of the
+[Regression Uncertainty Quantification Analysis](https://github.com/DaneshSelwal/Regression_Uncertainty_Quantification_Analysis)
+study on any dataset folder, locally or on Kaggle. It writes the same Excel workbooks (folders, file
+names, sheets and columns) as the notebooks:
+
+```bash
+pip install "reguq[benchmark,benchmark-torch]"
+python -m reguq.benchmark DATA_DIR OUT_DIR                 # notebooks 2-8, using DATA_DIR/best_params.*
+python -m reguq.benchmark DATA_DIR OUT_DIR --stages nb1,nb2 # tune first (notebook 1), then use the results
+```
+
+`DATA_DIR` holds `train.csv` and `test.csv` (target in the last column). On the Concrete dataset the
+outputs match the stored notebook results; the parity tests are in `tests/parity/`. See the
+[benchmark guide](docs/guide/benchmark.md) for which models match exactly and why some do not.
+
 ## Documentation
 
 Full documentation, with the theory, formulas and guarantees of every method, the API reference and
@@ -107,6 +124,14 @@ Build it locally with `pip install -e ".[docs]" && mkdocs serve`.
 
 Please cite reguq (see [`CITATION.cff`](CITATION.cff)) **and** the papers of the methods you use
 ([bibliography](docs/bibliography.md)).
+
+## Credits
+
+reguq is built on the work of many open-source projects. Some of them are included in the package
+(the OptunaHub AutoSampler, Treeffuser, IBUG and Uncertainty Toolbox, in `src/reguq/_vendor/` with
+their own licenses). The others, such as LightGBM, XGBoost, CatBoost, GPBoost, NGBoost, PyTorch,
+PGBM, TabNet, Optuna and scikit-learn, are dependencies. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
+lists every one of them with its license and authors.
 
 ## Development
 
@@ -120,4 +145,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every method must follow.
 
 ## License
 
-MIT
+MIT (see [`LICENSE`](LICENSE)). The vendored code in `src/reguq/_vendor/` keeps its own MIT or
+Apache-2.0 license; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

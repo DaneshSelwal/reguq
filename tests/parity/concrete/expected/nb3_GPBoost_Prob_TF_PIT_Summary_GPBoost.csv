@@ -1,0 +1,2 @@
+Model,Mean_PIT,Variance_PIT,Ideal_Variance_(1/12),KS_Statistic,KS_pvalue,Calibration_Diagnosis
+GPBoost,0.5147291260312206,0.04582947592341243,0.08333333333333333,0.1457652197472889,0.03170396930111154,Over-dispersed (Under-confident)

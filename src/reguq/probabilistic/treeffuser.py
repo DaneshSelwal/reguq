@@ -34,7 +34,10 @@ class TreeffuserRegressor(BaseDistributionalRegressor):
         self.treeffuser_params = treeffuser_params
 
     def fit(self, X: ArrayLike, y: ArrayLike) -> TreeffuserRegressor:
-        tf = require("treeffuser", "treeffuser")
+        # Treeffuser itself is vendored (reguq._vendor); it needs jaxtyping and einops
+        require("jaxtyping", "treeffuser")
+        from reguq._vendor import treeffuser as tf
+
         self.model_ = tf.Treeffuser(seed=self.seed, **(self.treeffuser_params or {}))
         self.model_.fit(np.asarray(X, dtype=float), as_1d_float(y))
         return self

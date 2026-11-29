@@ -1,0 +1,2 @@
+Model,Mean_PIT,Variance_PIT,Ideal_Variance_(1/12),KS_Statistic,KS_pvalue,Calibration_Diagnosis
+XGBoost,0.4810396698397558,0.01388374411978982,0.08333333333333333,0.2858955051259632,2.291163823645309e-07,Over-dispersed (Under-confident)

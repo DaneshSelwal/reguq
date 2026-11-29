@@ -126,7 +126,7 @@ def test_hcm_runs_and_uses_separate_calibration():
 
 
 def test_treeffuser_samples_shape():
-    pytest.importorskip("treeffuser")
+    pytest.importorskip("jaxtyping")
     from reguq.probabilistic import TreeffuserRegressor
 
     rng = np.random.default_rng(8)

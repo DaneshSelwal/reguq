@@ -1,0 +1,2 @@
+Model,Mean_PIT,Variance_PIT,Ideal_Variance_(1/12),KS_Statistic,KS_pvalue,Calibration_Diagnosis
+GBoosting,0.5011546400540243,0.05709925852150261,0.08333333333333333,0.1341552275325949,0.05948759322831209,Well-calibrated (Uniform PIT)

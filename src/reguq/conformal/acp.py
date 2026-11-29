@@ -119,8 +119,9 @@ class AdaptiveCoveragePolicyRegressor(BaseIntervalRegressor):
         net = torch.nn.Sequential(
             torch.nn.Linear(1, self.hidden), torch.nn.ReLU(), torch.nn.Linear(self.hidden, 1)
         )
-        with torch.no_grad():
-            net[-1].bias.fill_(3.0)  # start near alpha_tilde ~ 1, as in the paper
+        last = net[-1]
+        assert isinstance(last, torch.nn.Linear)
+        torch.nn.init.constant_(last.bias, 3.0)  # start near alpha_tilde ~ 1, as in the paper
         lo = 1.0 / n
         x = torch.tensor(T / scale, dtype=torch.float32).unsqueeze(1)
         t = torch.tensor(T, dtype=torch.float32)

@@ -63,6 +63,7 @@ nav:
       - Choosing a method: guide/choosing.md
       - Time series and drift: guide/time-series.md
       - Pipeline and CLI: guide/pipeline.md
+      - Reproducing the benchmark notebooks: guide/benchmark.md
   - Methods (theory):
       - Conformal foundations: methods/conformal-foundations.md
       - Split conformal and CQR: methods/split-cqr.md

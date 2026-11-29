@@ -1,0 +1,2 @@
+Strategy,Coverage,Width,RMSE,Alpha_nominal (not used for the interval),Target_coverage,Miss_over_alpha,Alpha_learned,Lambda_reg,Total_time_sec
+AlphaNet Conformal,0.7052631578947368,17.66673863751173,13.13893903354992,0.1,0.0969703197479248,0.3263866609821608,0.9030296802520752,20,53.96
