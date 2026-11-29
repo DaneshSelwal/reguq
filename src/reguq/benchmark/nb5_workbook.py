@@ -125,20 +125,31 @@ def write(
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         pd.DataFrame().to_excel(path)
     y = np.asarray(data.y_test, dtype=float).ravel()
+    # notebook 5 writes TabNet from its own cell, whose sheet names carry the model name
+    tab = model == "TabNet"
+    names = {
+        "mapie": "conformal_predictions_MAPIE_TabNet" if tab else "conformal_predictions_MAPIE",
+        "values": "all_pred_values_TabNet" if tab else "all_pred_values",
+        "puncc": "conformal_predictions_PUNCC_TabNet" if tab else "conformal_predictions_PUNCC",
+        "puncc_values": "conformal_predictions_PUNCC_TabNet_values"
+        if tab
+        else "conformal_predictions_PUNCC_values",
+        "analysis": "prediction_MAPIE_analysis_tabnet_" if tab else "prediction_MAPIE_analysis_",
+    }
 
     yp, iv = nb5.mapie_strategies(model_cls, params, data.X_train, data.y_train, data.X_test, alpha)
     wb = NotebookWorkbook(path)
     wb.image(
-        "conformal_predictions_MAPIE",
+        names["mapie"],
         _interval_panels(
             y, {nb5.STRATEGY_NAMES[s]: (yp[s], iv[s][:, 0], iv[s][:, 1]) for s in yp}, model, label
         ),
     )
-    wb.table("all_pred_values", nb5.all_pred_values(data.y_test, yp, iv))
+    wb.table(names["values"], nb5.all_pred_values(data.y_test, yp, iv))
 
     pr = nb5.puncc_strategies(model_cls, params, data.X_train, data.y_train, data.X_test, alpha)
     wb.image(
-        "conformal_predictions_PUNCC",
+        names["puncc"],
         _interval_panels(
             y,
             {
@@ -150,9 +161,9 @@ def write(
             label,
         ),
     )
-    wb.table("conformal_predictions_PUNCC_values", pr.values(data.y_test))
+    wb.table(names["puncc_values"], pr.values(data.y_test))
 
     f1, f2 = _analysis_figures(model_cls, params, data, label, f"{model} Prediction Intervals")
-    wb.image("prediction_MAPIE_analysis_1", f1)
-    wb.image("prediction_MAPIE_analysis_2", f2)
+    wb.image(names["analysis"] + "1", f1)
+    wb.image(names["analysis"] + "2", f2)
     return str(wb.save())
