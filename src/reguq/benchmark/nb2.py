@@ -74,6 +74,8 @@ def quantile_predictions(
         s = s.cpu().numpy() if hasattr(s, "cpu") else np.asarray(s)
         for q in quantiles:
             out[q] = np.quantile(s, q, axis=0)
+    elif name == "TabNet":
+        out = _tabnet_quantiles(params, data, quantiles)
     else:
         cls = model_class(name)
         for q in quantiles:
@@ -84,6 +86,66 @@ def quantile_predictions(
                 m.fit(data.X_train, data.y_train)
             out[q] = m.predict(data.X_test)
     out["Actual"] = np.asarray(data.y_test).ravel()
+    return out
+
+
+def _tabnet_quantiles(
+    params: dict[str, Any], data: BenchmarkData, quantiles: list[float]
+) -> pd.DataFrame:
+    """Notebook 2's TabNet cell (cell 73): one TabNet per quantile, trained with the pinball loss.
+
+    Early stopping uses a 20 % validation split of the training data (``random_state=42``), scored
+    with the pinball loss of the quantile being trained; the fit arguments are the notebook's.
+    """
+    import torch
+    from pytorch_tabnet import TabNetRegressor
+    from pytorch_tabnet.metrics import Metric
+    from sklearn.model_selection import train_test_split
+
+    X_train_np = np.array(data.X_train)
+    y_train_np = np.array(data.y_train).reshape(-1, 1)
+    X_test_np = np.array(data.X_test)
+
+    def quantile_loss(q: float) -> Any:
+        def loss(y_pred: Any, y_true: Any) -> Any:
+            error = y_true - y_pred
+            return torch.mean(torch.maximum(q * error, (q - 1) * error))
+
+        return loss
+
+    X_fit_np, X_val_np, y_fit_np, y_val_np = train_test_split(
+        X_train_np, y_train_np, test_size=0.2, random_state=42
+    )
+
+    def pinball_metric(q: float) -> Any:
+        class Pinball(Metric):  # type: ignore[misc]
+            def __init__(self) -> None:
+                self._name = f"pinball_{q}"
+                self._maximize = False
+
+            def __call__(self, y_true: Any, y_score: Any, weights: Any = None) -> float:
+                e = np.asarray(y_true, dtype=float) - np.asarray(y_score, dtype=float)
+                return float(np.mean(np.maximum(q * e, (q - 1) * e)))
+
+        return Pinball
+
+    out = pd.DataFrame()
+    for q in quantiles:
+        model = TabNetRegressor(**params)
+        model.fit(
+            X_fit_np,
+            y_fit_np,
+            eval_set=[(X_val_np, y_val_np)],
+            eval_metric=[pinball_metric(q)],
+            loss_fn=quantile_loss(q),
+            max_epochs=200,
+            patience=30,
+            batch_size=1024,
+            virtual_batch_size=128,
+            num_workers=0,
+            drop_last=False,
+        )
+        out[q] = model.predict(X_test_np).ravel()
     return out
 
 
