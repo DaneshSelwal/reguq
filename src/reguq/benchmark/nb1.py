@@ -7,8 +7,8 @@ notebook writes, into ``out``:
   ``Pruning_Summary``.
 * ``best_params.pkl`` / ``best_params.json``: the tuning results the other notebooks load.
 * ``test_results.xlsx``: ``data`` and the per-model plot sheets (``get_best_models_and_predict``),
-  plus the best-score plots (``plot_best_scores``) and, with ``explain=True``, the InterpretML
-  explanations (``generate_interpretml_explanations_summary_pruners``).
+  plus the best-score plots (``plot_best_scores``) and the InterpretML explanations
+  (``generate_interpretml_explanations_summary_pruners``; skip them with ``explain=False``).
 * ``models/``: the best model of every (model, pruner) pair, as the notebook saves them.
 
 The search is the notebook's: 10 models x 8 pruners x 50 trials, 5-fold CV on the training data,
@@ -46,11 +46,13 @@ def run(
     data: BenchmarkData,
     out: str | Path,
     target_label: str | None = None,
-    explain: bool = False,
+    explain: bool = True,
     test_csv: str | Path | None = None,
 ) -> dict[tuple[str, str], Any]:
     """Tune every notebook model on ``data`` and write notebook 1's outputs into ``out``.
 
+    ``explain`` runs the notebook's InterpretML step (``<model> Explanations`` / ``<model> Scores``
+    sheets of ``test_results.xlsx``), as the notebook always does; ``explain=False`` skips it.
     ``test_csv`` is the dataset's test file. Notebook cell 19 reads it, adds one prediction column
     per model and saves it as ``test_results.xlsx``. Without ``test_csv`` it is rebuilt from the
     unscaled test features and the target.
