@@ -21,7 +21,7 @@ install.
 | `boosting` | lightgbm, xgboost, catboost | boosted base models and quantile objectives |
 | `gpboost` | gpboost | GPBoost base model |
 | `ngboost` | ngboost | `NGBoostRegressor` |
-| `pgbm` | pgbm, torch | `PGBMRegressor` (**Python ≤ 3.11**: pgbm 2.3 does not support newer Python) |
+| `pgbm` | pgbm, torch | `PGBMRegressor` (**Python ≤ 3.11** and **scikit-learn < 1.9**: pgbm 2.x does not support newer versions; `reguq[benchmark]` pins compatible ones) |
 | `torch` | torch | `CARDRegressor`, `HCMRegressor`, ACP with `policy="mlp"` |
 | `tabnet` | pytorch-tabnet, torch | `TabNetRegressor` |
 | `qrf` | quantile-forest | `QuantileForestRegressor` (install a quantile-forest release built for your scikit-learn; 1.5 needs scikit-learn ≥ 1.9) |

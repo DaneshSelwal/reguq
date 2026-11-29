@@ -90,7 +90,9 @@ def test_ngboost_sigma_is_std():
 
 
 def test_pgbm_returns_std():
-    pytest.importorskip("pgbm")
+    # pgbm 2.x imports sklearn.utils.fixes.percentile, which scikit-learn 1.9 removed: skip, not fail,
+    # when the installed pgbm cannot be imported with this scikit-learn
+    pytest.importorskip("pgbm.sklearn", exc_type=ImportError)
     from reguq.probabilistic import PGBMRegressor
 
     rng = np.random.default_rng(5)
