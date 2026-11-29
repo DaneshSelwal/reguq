@@ -145,3 +145,16 @@ branch = true
 show_missing = true
 skip_covered = true
 exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError", "@abstractmethod"]
+
+[tool.cibuildwheel]
+# Wheels for PyPI (release.yml): CPython 3.10-3.13 on Linux (x86_64, aarch64), macOS (arm64, x86_64)
+# and Windows (AMD64). The only compiled code is the vendored IBUG tree parser.
+build = "cp310-* cp311-* cp312-* cp313-*"
+skip = "*-musllinux_* *-win32 *_i686"
+test-command = "python -c \"import reguq; from reguq._vendor.ibug.parsers import _tree32, _tree64; print(reguq.__version__)\""
+
+[tool.cibuildwheel.linux]
+archs = ["x86_64", "aarch64"]
+
+[tool.cibuildwheel.macos]
+archs = ["arm64", "x86_64"]
