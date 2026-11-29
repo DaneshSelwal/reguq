@@ -118,7 +118,7 @@ def _tabnet_quantiles(
     )
 
     def pinball_metric(q: float) -> Any:
-        class Pinball(Metric):  # type: ignore[misc]
+        class Pinball(Metric):
             def __init__(self) -> None:
                 self._name = f"pinball_{q}"
                 self._maximize = False
