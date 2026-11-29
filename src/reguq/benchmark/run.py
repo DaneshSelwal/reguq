@@ -325,7 +325,9 @@ def run(
         t0 = time.time()
         from . import nb1
 
-        tuning = nb1.run(data, out_dir / FOLDERS["nb1"], target_label=label)
+        tuning = nb1.run(
+            data, out_dir / FOLDERS["nb1"], target_label=label, test_csv=data_dir / "test.csv"
+        )
         log.info("nb1 done in %.0f s -> %s", time.time() - t0, out_dir / FOLDERS["nb1"])
         stages = [st for st in stages if st != "nb1"]
     else:
