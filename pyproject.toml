@@ -113,7 +113,7 @@ extend-exclude = ["examples", "*.ipynb", "src/reguq/_vendor"]
 [tool.ruff.format]
 # verbatim notebook cells (reguq.benchmark parity ports): kept byte-for-byte as the notebooks run them
 exclude = ["src/reguq/_vendor", "src/reguq/benchmark/_nb*_core.py", "src/reguq/benchmark/_nb6_notebook.py",
-           "src/reguq/benchmark/_nb6_alphanet.py", "src/reguq/benchmark/card.py"]
+           "src/reguq/benchmark/_nb6_alphanet.py", "src/reguq/benchmark/_nb6_pgbm.py", "src/reguq/benchmark/_nb6_tabnet.py", "src/reguq/benchmark/card.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM"]

@@ -155,6 +155,9 @@ def stage_nb6(
         ant = None
         log.warning("nb6 AlphaNet skipped (needs torch): %s", e)
     for m in models:
+        if m in ("PGBM", "TabNet"):
+            _stage_nb6_section(m, data, tuning, _xlsx(out, m), label)
+            continue
         cls, p, path = model_class(m), best_params(tuning, m), _xlsx(out, m)
         common = dict(
             X_train=data.X_train,
@@ -173,6 +176,96 @@ def stage_nb6(
         nbk.conformal_predictions_EXTREME(model_class=cls, model_params=p, calib_size=0.3, **common)
         if ant is not None:
             ant.conformal_predictions_AlphaNet(model_class=cls, model_params=p, **common)
+
+
+def _stage_nb6_section(m: str, data: BenchmarkData, tuning: dict, path: str, label: str) -> None:
+    """Notebook 6's own PGBM (cells 73-81) and TabNet (cells 83-90) sections, as the notebook calls them."""
+    import numpy as np
+    import pandas as pd
+
+    # cell 74: the notebook converts the data to arrays before the PGBM section; TabNet runs after it
+    X_tr, y_tr = np.array(data.X_train), np.array(data.y_train)
+    X_te, y_te = np.array(data.X_test), np.array(data.y_test)
+    p = dict(best_params(tuning, m))
+    if m == "PGBM":
+        from . import _nb6_pgbm as pg
+
+        _port.configure(pg, len(data.y_test), label)
+        for key in ("Dist", "Score"):  # cell 74
+            p.pop(key, None)
+        args = dict(
+            X_train=X_tr,
+            y_train=y_tr,
+            X_test=X_te,
+            y_test=y_te,
+            model_name="PGBM",
+            excel_file_path=path,
+            alpha=ALPHA,
+        )
+        pg.conformal_predictions_NEXCP_PGBM(model_class=pg.PGBMWrapper, best_params=p, **args)
+        pg.conformal_predictions_online_super_PGBM(
+            model_class=pg.PGBMWrapper, model_params=p, strategies="all", **args
+        )
+        pg.conformal_predictions_COP_PGBM(model_class=pg.PGBMWrapper, model_params=p, **args)
+        pg.conformal_predictions_EXTREME_PGBM(
+            model_class=pg.PGBMWrapper, model_params=p, calib_size=0.3, **args
+        )
+        pg.conformal_predictions_AlphaNet_PGBM(model_class=pg.PGBMWrapper, model_params=p, **args)
+        return
+
+    from . import _nb6_notebook as nbk
+    from . import _nb6_tabnet as tb
+
+    _port.configure(tb, len(data.y_test), label)
+    tb.conformal_predictions_NEXCP_tabnet(  # cell 85
+        X_train=X_tr,
+        y_train=y_tr,
+        X_test=X_te,
+        y_test=y_te,
+        best_params=p,
+        model_name="TabNet",
+        excel_file_path=path,
+        alpha=ALPHA,
+        decay=0.99,
+        n_folds=5,
+        n_bootstrap=50,
+    )
+    y_tr_s, y_te_s = pd.Series(y_tr), pd.Series(y_te)  # cell 86
+    args = dict(
+        model_class=tb.TabNetRegressorCP,
+        model_params=p,
+        X_train=X_tr,
+        y_train=y_tr_s,
+        X_test=X_te,
+        y_test=y_te_s,
+        model_name="TabNet",
+        excel_file_path=path,
+        alpha=ALPHA,
+    )
+    nbk.conformal_predictions_online_super(  # cell 86
+        **args,
+        strategies="all",
+        window_min=50,
+        window_max=500,
+        window_grid=(25, 50, 100, 200, 400),
+        n_bootstrap=30,
+    )
+    nbk.conformal_predictions_COP(  # cell 87
+        **args, lr=0.05, T_burnin=data.cop_burnin, scale=0.5
+    )
+    nbk.conformal_predictions_EXTREME(  # cell 88
+        **args, calib_size=0.4, gpd_threshold_quantile=0.95, n_bootstrap=30
+    )
+    tb.conformal_predictions_AlphaNet_tabnet(  # cell 90
+        X_train=X_tr,
+        y_train=y_tr_s,
+        X_test=X_te,
+        y_test=y_te_s,
+        best_params=p,
+        model_name="TabNet",
+        excel_file_path=path,
+        alpha=ALPHA,
+    )
 
 
 def stage_nb7(
