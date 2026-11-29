@@ -105,6 +105,9 @@ What is not exact, and why:
 - **NGBoost** is not reproducible, not even by the notebook itself (see below), and neither are the
   NGBoost rows of notebooks 3 to 6.
 - **Treeffuser** uses a stochastic sampler.
+- **GPBoost** (scour, notebook 5) is not fully deterministic between runs either: two runs of the same code
+  differed by 5.5e-3 in `y_pred`. One run matched the stored predictions exactly. Its J+aB intervals were
+  within 1.2e-3 on 4 to 10 of 78 rows.
 - **Notebook 1:** the HyperbandPruner studies are unnamed, so Optuna names them `no-name-<uuid4>`, and
   Hyperband assigns trials to brackets by a hash of that name. Their result therefore changes on every
   run. NGBoost's tuning is also affected, and some Random Forest and TabNet choices differ.
