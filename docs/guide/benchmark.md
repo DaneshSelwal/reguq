@@ -105,8 +105,8 @@ What is not exact, and why:
 - **NGBoost** is not reproducible, not even by the notebook itself (see below), and neither are the
   NGBoost rows of notebooks 3 to 6.
 - **Treeffuser** uses a stochastic sampler.
-- **TabNet, notebook 5, noise:** reguq gives the same result on every run, and TabNet is exact in noise
-  notebooks 4 and 7 with the same tuned parameters. The stored notebook 5 TabNet predictions, however,
+- **TabNet, notebooks 5 and 6, noise:** reguq gives the same result on every run, and TabNet is exact in noise
+  notebooks 4 and 7 with the same tuned parameters. The stored notebook 5 and 6 TabNet results, however,
   differ on every row (up to 20.8). The notebook runs TabNet with `device_name="auto"`, which uses CUDA when
   a GPU is present, so this session most likely ran on a GPU. This is not yet confirmed.
 - **PGBM, notebook 6, scour:** reguq is deterministic here (two runs were identical), but the base PGBM
