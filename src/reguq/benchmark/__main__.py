@@ -23,9 +23,27 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument(
         "--target-label", default=None, help="axis label for the target (default: CSV column name)"
     )
+    ap.add_argument(
+        "--tuning",
+        default=None,
+        help="tuning results file (default: best_params.pkl/.json in DATA_DIR)",
+    )
+    ap.add_argument(
+        "--no-isolate",
+        action="store_true",
+        help="run all stages in this process (default: each stage in its own process, like the notebooks)",
+    )
     a = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
-    run(a.data_dir, a.out_dir, a.stages.split(","), a.models.split(","), a.target_label)
+    run(
+        a.data_dir,
+        a.out_dir,
+        a.stages.split(","),
+        a.models.split(","),
+        a.target_label,
+        tuning_file=a.tuning,
+        isolate=not a.no_isolate,
+    )
 
 
 if __name__ == "__main__":

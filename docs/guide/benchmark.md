@@ -62,6 +62,12 @@ The `pip uninstall` line matters. reguq pins torch 2.9.0, and Kaggle's preinstal
 torchvision are built for Kaggle's torch version. reguq needs neither, but a torch library that probes
 for torchaudio then fails with `OSError: Could not load this library: .../_torchaudio.abi3.so`.
 
+Each stage runs in its own fresh Python process (`python -m reguq.benchmark ... --no-isolate`), as each
+notebook runs in its own kernel. In one shared process, notebook 3 changed process-wide state that
+notebook 4's long CARD training then picked up: on streamflow, notebook 4 run after notebook 3 drifted by
+up to 0.09, while run on its own it matched the stored results exactly. Pass `isolate=False` (CLI:
+`--no-isolate`) to run everything in the calling process.
+
 Use a **CPU** session to compare with the stored results. They were computed on CPU: on a T4 GPU,
 CARD and HCM drift by about 1e-6 to 1e-5, while on CPU they match exactly.
 

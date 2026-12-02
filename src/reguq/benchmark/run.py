@@ -11,6 +11,8 @@ with one workbook per model named as the notebooks name them.
 from __future__ import annotations
 
 import logging
+import subprocess
+import sys
 import time
 from collections.abc import Callable, Iterable
 from functools import partial
@@ -311,8 +313,17 @@ def run(
     stages: Iterable[str] = STAGES,
     models: Iterable[str] = CORE_MODELS,
     target_label: str | None = None,
+    tuning_file: str | Path | None = None,
+    isolate: bool = True,
 ) -> Path:
-    """Run ``stages`` for ``models`` on ``data_dir``; returns ``out_dir``."""
+    """Run ``stages`` for ``models`` on ``data_dir``; returns ``out_dir``.
+
+    With ``isolate=True`` (the default) every stage runs in its own fresh Python
+    process, as every notebook runs in its own kernel. Run in one process, a stage can change
+    process-wide state (thread pools, library settings) that a later stage's long torch training
+    (CARD, TabNet) picks up, which changed notebook 4's results when it ran after notebook 3.
+    ``tuning_file`` overrides the ``best_params.pkl``/``.json`` looked up in ``data_dir``.
+    """
     data_dir, out_dir = Path(data_dir), Path(out_dir)
     data = load_dataset(data_dir)
     label = target_label or data.target_name
@@ -330,6 +341,10 @@ def run(
         )
         log.info("nb1 done in %.0f s -> %s", time.time() - t0, out_dir / FOLDERS["nb1"])
         stages = [st for st in stages if st != "nb1"]
+        tuning_file = out_dir / FOLDERS["nb1"] / "best_params.pkl"
+    elif tuning_file is not None:
+        tuning_file = Path(tuning_file)
+        tuning = load_tuning_results(tuning_file)
     else:
         tuning_file = next(
             (
@@ -344,6 +359,34 @@ def run(
                 f"no best_params.pkl / best_params.json in {data_dir}; add the stage nb1 to tune first"
             )
         tuning = load_tuning_results(tuning_file)
+    if isolate:
+        for st in stages:
+            t0 = time.time()
+            cmd = [
+                sys.executable,
+                "-m",
+                "reguq.benchmark",
+                str(data_dir),
+                str(out_dir),
+                "--stages",
+                st,
+                "--models",
+                ",".join(models),
+                "--target-label",
+                label,
+                "--tuning",
+                str(tuning_file),
+                "--no-isolate",
+            ]
+            done = subprocess.run(cmd, check=False)
+            if done.returncode != 0:
+                raise RuntimeError(
+                    f"stage {st} failed (exit code {done.returncode}); command: {' '.join(cmd)}"
+                )
+            log.info(
+                "%s done in %.0f s (own process) -> %s", st, time.time() - t0, out_dir / FOLDERS[st]
+            )
+        return out_dir
     for st in stages:
         t0 = time.time()
         out = out_dir / FOLDERS[st]
