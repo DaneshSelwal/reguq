@@ -120,9 +120,11 @@ What is not exact, and why:
   differ by up to 6.5 %. The notebook runs PGBM on `cuda` whenever a GPU is present, and EWQI and pile match
   exactly on CPU, so these stored results were probably computed on a GPU. This is not yet confirmed: no GPU
   run had been done when this was written.
-- **GPBoost** (scour, notebook 5) is not fully deterministic between runs either: two runs of the same code
-  differed by 5.5e-3 in `y_pred`. One run matched the stored predictions exactly. Its J+aB intervals were
-  within 1.2e-3 on 4 to 10 of 78 rows.
+- **GPBoost, CARD and the torch models when stages share a process** (fixed): in reguq 1.1.0 every stage
+  ran in the calling process, and process-wide state left by one stage changed later ones (GPBoost in
+  notebook 5, every model in notebook 4, TabNet and PGBM in notebook 7). Each stage now runs in its own
+  process and these match exactly; for example sediment_load and noise notebook 5 GPBoost, and streamflow
+  notebooks 4, 7 and 8.
 - **Notebook 1:** the HyperbandPruner studies are unnamed, so Optuna names them `no-name-<uuid4>`, and
   Hyperband assigns trials to brackets by a hash of that name. Their result therefore changes on every
   run. NGBoost's tuning is also affected, and some Random Forest and TabNet choices differ.
