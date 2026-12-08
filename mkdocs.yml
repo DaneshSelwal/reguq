@@ -1,30 +1,58 @@
 site_name: reguq
-site_description: Regression uncertainty quantification with tested guarantees
+site_description: >-
+  reguq is a Python library for regression uncertainty quantification: it turns any scikit-learn style
+  regressor into one that returns prediction intervals or predictive distributions, with conformal
+  prediction (split, CQR, CV+, jackknife+, NexCP, ACI, DtACI, SF-OGD, SAOCP), quantile regression and
+  probabilistic models (NGBoost, PGBM, IBUG, CARD, HCM, Treeffuser), each checked by Monte-Carlo tests.
+site_author: Danesh Selwal
 site_url: https://daneshselwal.github.io/reguq/
 repo_url: https://github.com/DaneshSelwal/reguq
 repo_name: DaneshSelwal/reguq
 edit_uri: edit/v1.1.0/docs/
-copyright: MIT License
+copyright: Copyright &copy; 2026 Danesh Selwal — MIT License
 
 theme:
   name: material
+  custom_dir: overrides
+  language: en
   features:
     - navigation.sections
     - navigation.top
+    - navigation.instant
+    - navigation.footer
     - navigation.indexes
     - content.code.copy
     - search.highlight
+    - search.suggest
+    - toc.follow
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      toggle: {icon: material/brightness-7, name: Dark mode}
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      toggle: {icon: material/brightness-4, name: Light mode}
+    - scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  keywords: >-
+    reguq, uncertainty quantification, Python library, conformal prediction, prediction intervals,
+    regression, tabular regression, scikit-learn, conformalized quantile regression, CQR, split conformal,
+    CV+, jackknife+, jackknife+-after-bootstrap, NexCP, online conformal prediction, ACI, DtACI, FACI,
+    SF-OGD, SAOCP, adaptive coverage policies, extreme value, quantile regression, quantile regression forest,
+    probabilistic regression, predictive distribution, NGBoost, PGBM, IBUG, CARD diffusion, HCM, Treeffuser,
+    LightGBM, XGBoost, CatBoost, GPBoost, TabNet, Optuna, CRPS, calibration, time series, distribution shift
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/DaneshSelwal/reguq
 
 markdown_extensions:
   - admonition
   - attr_list
+  - md_in_html
   - def_list
   - footnotes
   - tables
@@ -34,6 +62,9 @@ markdown_extensions:
   - pymdownx.highlight
   - pymdownx.superfences
   - pymdownx.tabbed: {alternate_style: true}
+
+extra_css:
+  - stylesheets/extra.css
 
 extra_javascript:
   - javascripts/mathjax.js

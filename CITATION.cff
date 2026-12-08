@@ -9,4 +9,23 @@ repository-code: "https://github.com/DaneshSelwal/reguq"
 license: MIT
 version: 1.1.0
 date-released: "2026-11-29"
-keywords: [uncertainty quantification, conformal prediction, quantile regression, probabilistic regression]
+url: "https://daneshselwal.github.io/reguq/"
+keywords:
+  - uncertainty quantification
+  - conformal prediction
+  - prediction intervals
+  - regression
+  - quantile regression
+  - probabilistic regression
+  - conformalized quantile regression
+  - jackknife+
+  - CV+
+  - online conformal prediction
+  - adaptive conformal inference
+  - NexCP
+  - predictive distribution
+  - NGBoost
+  - CARD diffusion
+  - gradient boosting
+  - scikit-learn
+  - Python

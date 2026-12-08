@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <meta name="keywords" content="{{ config.extra.keywords }}">
+  <meta name="citation_title" content="reguq: regression uncertainty quantification with tested guarantees">
+  <meta name="citation_author" content="Selwal, Danesh">
+  <meta name="citation_publication_date" content="2026/11/29">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% if page and page.title and not page.is_homepage %}{{ page.title }} · {% endif %}{{ config.site_name }}">
+  <meta property="og:description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}figures/use-cases/sediment_coverage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "reguq",
+    "description": "{{ config.site_description }}",
+    "codeRepository": "{{ config.repo_url }}",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10-3.13",
+    "license": "https://opensource.org/licenses/MIT",
+    "version": "1.1.0",
+    "keywords": "{{ config.extra.keywords }}",
+    "author": [{"@type": "Person", "name": "Danesh Selwal"}]
+  }
+  </script>
+{% endblock %}

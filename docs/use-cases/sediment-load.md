@@ -7,6 +7,14 @@ Notebook: [`examples/use_cases/sediment_load.ipynb`](https://github.com/DaneshSe
 Predict the suspended sediment load \(S_t\) from discharge \(Q_t, Q_{t-1}\) and \(S_{t-1}\), with
 **90 % prediction intervals** (α = 0.1).
 
+Sediment load is a demanding test for uncertainty quantification. The target is strongly skewed (a few flood days
+carry most of the load), the observations are ordered in time, and the test year differs from the training years.
+Methods whose guarantee rests on exchangeability, i.e. on calibration and test points being drawn from the same
+distribution, can therefore lose coverage, whereas online methods, which adapt to the observed errors, should not.
+The use case shows how each family of methods in reguq behaves in this situation.
+
+<p class="table-caption" markdown="span">**Table 1.** Training and test periods.</p>
+
 | | Train (3 years) | Test (following year) |
 |---|---|---|
 | Days | 1095 | 365 |
@@ -28,9 +36,25 @@ taken from the end of the training period.
   coverage estimate is \(\sqrt{0.1\cdot0.9/365}\approx0.016\).
 - **Environment:** Kaggle CPU, Python 3.13, scikit-learn 1.6.1, reguq `main@6ff8ccc`, about 15 min.
 
+## How the results are read
+
+* **Coverage**: the share of the 365 test days whose measured load lies inside the 90 % interval. With 365 days,
+  coverage below \(0.9 - 1.645\sqrt{0.09/365} \approx 87.4\,\%\) is statistically inconsistent with the 90 % target
+  (one-sided binomial test at the 5 % level); such a method has **under-covered**.
+* **Width**: the mean distance between the upper and lower bound, in the units of the target. A narrow interval
+  is useful only if its coverage is adequate.
+* **Interval (Winkler) score**: the width plus a penalty of \(2/\alpha\) times the distance by which the
+  measured value falls outside the interval. It rewards narrow intervals and punishes misses in one number;
+  lower is better. Because the penalty grows with the size of the miss, a method can obtain a good score with
+  narrow intervals while still under-covering, so the score is read together with the coverage.
+* **Models**: the number of tuned regressors the method was combined with. Methods with one model (for example
+  NGBoost, CARD, HCM and Treeffuser) are complete probabilistic models in their own right.
+
 ## Results by method
 
 Averaged over the models each method ran with, and ranked by the median interval score (lower is better).
+
+<p class="table-caption" markdown="span">**Table 2.** Results of every method, averaged over the regressors it was combined with.</p>
 
 | Method | Models | Mean coverage | Range | Median width | Median interval score |
 |---|---|---|---|---|---|
@@ -53,7 +77,24 @@ Averaged over the models each method ran with, and ranked by the median interval
 | `saocp` | 6 | 0.959 | 0.918–0.989 | 2,289 | 2,533 |
 | `acp` | 6 | 0.979 | 0.964–0.997 | 2,569 | 3,442 |
 
+<figure markdown="span">
+  ![Coverage of every method](../figures/use-cases/sediment_coverage.png)
+  <figcaption markdown="span">**Figure 1.** Coverage of the 90 % interval on the 365 test days. Each bar is the mean
+  over the regressors the method was combined with (number in brackets); the black line spans the lowest and highest
+  coverage among those regressors. The dashed line is the 90 % target and the shaded band the range that is
+  statistically consistent with it. Green bars are valid on average, orange bars under-cover.</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Width and interval score of every method](../figures/use-cases/sediment_width_score.png)
+  <figcaption markdown="span">**Figure 2.** Median width (left) and median interval score (right), sorted by the score,
+  best at the top. Colours mark the method family. A short bar on the left is only an advantage when the method's
+  bar in Figure 1 is green: split conformal and NexCP are narrow because they under-cover.</figcaption>
+</figure>
+
 ## Ten best runs by interval score
+
+<p class="table-caption" markdown="span">**Table 3.** The ten combinations of method and regressor with the lowest interval score.</p>
 
 | Method | Model | Coverage | Mean width | Interval score | RMSE | R² |
 |---|---|---|---|---|---|---|
@@ -69,6 +110,8 @@ Averaged over the models each method ran with, and ranked by the median interval
 | `cqr` | lightgbm | 0.822 | 813 | 1,021 | 401 | 0.894 |
 
 ## Runs that did not complete
+
+<p class="table-caption" markdown="span">**Table 4.** Combinations that reguq reported as errors.</p>
 
 | Method | Model | Status |
 |---|---|---|
