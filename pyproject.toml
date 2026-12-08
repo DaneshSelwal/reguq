@@ -151,6 +151,9 @@ exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedE
 # and Windows (AMD64). The only compiled code is the vendored IBUG tree parser.
 build = "cp310-* cp311-* cp312-* cp313-*"
 skip = "*-musllinux_* *-win32 *_i686"
+build-verbosity = 1
+environment = { REGUQ_REQUIRE_EXTENSIONS = "1" }
+test-extras = ["ibug"]
 test-command = "python -c \"import reguq; from reguq._vendor.ibug.parsers import _tree32, _tree64; print(reguq.__version__)\""
 
 [tool.cibuildwheel.linux]
