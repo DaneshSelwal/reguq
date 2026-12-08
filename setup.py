@@ -1,8 +1,9 @@
 """Build hook for the vendored IBUG tree parsers (everything else is configured in pyproject.toml).
 
-IBUG (Apache-2.0, see src/reguq/_vendor/VENDORED.md) needs two small C extensions. Its repository
-ships the Cython-generated C sources, so no Cython is needed here, only a C compiler and numpy's
-headers. The extensions are optional: without a compiler reguq still installs, and only
+IBUG (Apache-2.0, see src/reguq/_vendor/VENDORED.md) needs two small C extensions. They are compiled
+from IBUG's Cython sources (.pyx) at build time, so that the generated C matches the numpy headers of the
+build (C generated against one numpy release does not compile against an older one). Without Cython the
+shipped, pre-generated C sources are used. The extensions are optional: without a compiler reguq still installs, and only
 ``reguq._vendor.ibug`` (notebook 3's IBUG stage) is unavailable. Set REGUQ_REQUIRE_EXTENSIONS=1 (as the
 release wheel builds do) to make a failed compilation an error instead of a warning.
 """
@@ -43,15 +44,26 @@ class _OptionalBuildExt(build_ext):
 
 
 _SRC = os.path.join("src", "reguq", "_vendor", "ibug", "parsers")
+try:
+    from Cython.Build import cythonize
+
+    _EXT = "pyx"
+except ImportError:  # pragma: no cover - Cython is a build requirement; fallback for manual builds
+    cythonize = None
+    _EXT = "c"
+
 ext_modules = [
     Extension(
         f"reguq._vendor.ibug.parsers.{name}",
-        sources=[os.path.join(_SRC, f"{name}.c")],
+        sources=[os.path.join(_SRC, f"{name}.{_EXT}")],
         libraries=["m"] if os.name == "posix" else [],
         extra_compile_args=["-O3"] if os.name == "posix" else [],
         optional=not _STRICT,
     )
     for name in ("_tree32", "_tree64")
 ]
+
+if cythonize is not None:
+    ext_modules = cythonize(ext_modules, compiler_directives={"language_level": "3"}, quiet=True)
 
 setup(ext_modules=ext_modules, cmdclass={"build_ext": _OptionalBuildExt})
