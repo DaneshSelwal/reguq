@@ -57,7 +57,7 @@ benchmark = [
   # notebook 3: dependencies of the vendored Treeffuser, IBUG and uncertainty-toolbox
   "jaxtyping>=0.2.19", "einops>=0.8", "ml-collections>=0.1.1", "tqdm>=4.66", "shapely>=2.0",
 ]
-benchmark-torch = ["torch==2.9.0", "pgbm==2.2.0", "pytorch-tabnet2==4.5.3"]
+benchmark-torch = ["torch==2.9.0", "pgbm==2.2.0", "pytorch-tabnet2==4.6.0"]
 all = [
   "reguq[boosting,gpboost,ngboost,torch,pgbm,tabnet,qrf,treeffuser,ibug,mapie,puncc,tuning,report,explain]",
 ]
