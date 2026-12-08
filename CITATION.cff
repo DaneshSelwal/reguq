@@ -7,8 +7,8 @@ authors:
     given-names: Danesh
 repository-code: "https://github.com/DaneshSelwal/reguq"
 license: MIT
-version: 1.1.0
-date-released: "2026-11-29"
+version: 1.1.1
+date-released: "2026-12-08"
 url: "https://daneshselwal.github.io/reguq/"
 keywords:
   - uncertainty quantification

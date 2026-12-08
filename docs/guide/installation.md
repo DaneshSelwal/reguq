@@ -1,14 +1,17 @@
 # Installation
 
-reguq needs Python ≥ 3.10. Installing from source compiles one small C extension (for the vendored
-IBUG); without a C compiler the install still succeeds and only IBUG is unavailable.
+reguq needs Python ≥ 3.10. It is published on [PyPI](https://pypi.org/project/reguq/) with prebuilt wheels for
+CPython 3.10–3.13 on Linux (x86_64, aarch64), macOS (arm64, x86_64) and Windows (AMD64):
 
 ```bash
-pip install "git+https://github.com/DaneshSelwal/reguq"          # core
-pip install "reguq[boosting,tuning] @ git+https://github.com/DaneshSelwal/reguq"
+pip install reguq                          # core
+pip install "reguq[boosting,tuning]"       # with LightGBM, XGBoost, CatBoost and Optuna
+pip install "reguq[all]"                   # every optional backend
 ```
 
-Once released on PyPI, use `pip install reguq` and `pip install "reguq[boosting,tuning]"`.
+The development version installs from GitHub with `pip install "git+https://github.com/DaneshSelwal/reguq"`.
+Installing from source compiles one small C extension (for the vendored IBUG); without a C compiler the install
+still succeeds and only IBUG is unavailable.
 
 ## Optional extras
 

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.1] - 2026-12-08
+
+First release on PyPI (`pip install reguq`). The estimators, metrics and pipeline are unchanged from 1.1.0;
+the changes complete the notebook reproduction in `reguq.benchmark` and the packaging.
+
+### Added
+- `reguq.benchmark`, notebook 6: the notebook's own PGBM and TabNet sections (`_nb6_pgbm.py`, `_nb6_tabnet.py`).
+- `reguq.benchmark`, notebook 2: TabNet quantile regression, as notebook 2's TabNet cell.
+- Platform wheels for PyPI built with cibuildwheel (CPython 3.10-3.13; Linux x86_64 and aarch64, macOS arm64
+  and x86_64, Windows AMD64), so the vendored IBUG tree parsers are compiled for every platform.
+
+### Changed
+- `reguq.benchmark` runs each stage in its own process, as each notebook runs in its own kernel; this removes
+  small GPBoost, CARD and torch differences caused by state shared between stages.
+- Notebook 1: InterpretML explanations on by default, and the test CSV is passed to the cell that reads it, as in
+  the notebook. Notebook 5: TabNet sheet names as the notebook writes them.
+- Documentation: new website layout and home page, a shorter README, figures and reading guide for the
+  sediment-load use case, worked examples on every method page, Kaggle parity results.
+
 ## [1.1.0] - 2026-11-29
 
 Reproduces the v2.0 notebook analysis as a library, runnable locally and on Kaggle.

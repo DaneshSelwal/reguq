@@ -8,8 +8,8 @@ cell by cell with one run through the notebooks.
 ## Install
 
 ```bash
-pip install "reguq[benchmark] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
-pip install "reguq[benchmark,benchmark-torch] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"  # + CARD, ACP, HCM, AlphaNet, PGBM, TabNet
+pip install "reguq[benchmark]"
+pip install "reguq[benchmark,benchmark-torch]"  # + CARD, ACP, HCM, AlphaNet, PGBM, TabNet
 ```
 
 This is everything. Code that the notebooks downloaded or installed from git is included in
@@ -52,7 +52,7 @@ later stages use its results.
 In a Kaggle notebook with internet enabled:
 
 ```python
-!pip install -q "reguq[benchmark,benchmark-torch] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
+!pip install -q "reguq[benchmark,benchmark-torch]"
 !pip uninstall -y -q torchaudio torchvision   # Kaggle's copies are built for its own torch, not 2.9.0
 from reguq.benchmark.run import run
 run("/kaggle/input/my-data", "/kaggle/working/out", stages=["nb2", "nb5"], target_label="My target")

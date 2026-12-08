@@ -2,6 +2,7 @@
 
 [![Website](https://img.shields.io/badge/website-documentation-3f51b5)](https://daneshselwal.github.io/reguq/)
 [![CI](https://github.com/DaneshSelwal/reguq/actions/workflows/ci.yml/badge.svg)](https://github.com/DaneshSelwal/reguq/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/reguq)](https://pypi.org/project/reguq/)
 [![Release](https://img.shields.io/github/v/release/DaneshSelwal/reguq?sort=semver)](https://github.com/DaneshSelwal/reguq/releases)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -24,12 +25,12 @@ and the guarantee it claims is checked by Monte-Carlo tests.
 ## Install
 
 ```bash
-pip install "reguq[all] @ git+https://github.com/DaneshSelwal/reguq@v1.1.0"
+pip install reguq              # core
+pip install "reguq[all]"       # every optional backend
 ```
 
 The core needs only numpy, scipy, pandas and scikit-learn; every backend (LightGBM, torch, …) is an optional extra
-([installation](https://daneshselwal.github.io/reguq/guide/installation/)). PyPI publishing is set up but not yet
-enabled.
+([installation](https://daneshselwal.github.io/reguq/guide/installation/)).
 
 ## Quick start
 
@@ -65,7 +66,7 @@ tools/              figure script of the documentation
 dataset and writes the same Excel workbooks
 ([guide](https://daneshselwal.github.io/reguq/guide/benchmark/)).
 
-## Version 1.1
+## Version 1.1.1
 
 Version 1.x replaces the 0.2 code, whose methods had the problems documented in the
 [audit of the v1.2 notebooks](docs/audit/notebooks-v1.2.md). Release notes: [CHANGELOG.md](CHANGELOG.md).
