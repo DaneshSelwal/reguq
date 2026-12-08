@@ -1,10 +1,10 @@
 name: Docs
 
-# Publish the MkDocs site to GitHub Pages from main.
+# Publish the MkDocs site to GitHub Pages from the default branch (v1.1.0).
 # One-time setup: Settings -> Pages -> Source: GitHub Actions.
 on:
   push:
-    branches: [main]
+    branches: ["v1.1.0"]
   workflow_dispatch:
 
 permissions: {contents: read, pages: write, id-token: write}

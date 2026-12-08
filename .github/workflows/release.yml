@@ -1,52 +1,71 @@
 name: Release
 
-# Tag vX.Y.Z -> build sdist+wheel, test the built wheel, create a GitHub release,
-# and publish to PyPI with trusted publishing (configure the "pypi" environment first).
+# Tag vX.Y.Z (or publish a GitHub release) -> build the sdist and platform wheels with cibuildwheel,
+# test them, attach everything to the GitHub release, and publish to PyPI with trusted publishing.
+# One-time PyPI setup: add a (pending) trusted publisher for project "reguq": owner DaneshSelwal,
+# repository reguq, workflow release.yml, environment pypi.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
 
 jobs:
-  build:
+  sdist:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - name: Build and check
+        with: {python-version: "3.12"}
+      - name: Build and check the sdist
         run: |
           python -m pip install --upgrade pip build twine
-          python -m build
+          python -m build --sdist
           twine check --strict dist/*
-      - name: Test the built wheel
+      - name: Test the package
         run: |
-          python -m pip install dist/*.whl pytest
+          python -m pip install dist/*.tar.gz pytest
           cd /tmp && python -c "import reguq; print(reguq.__version__)"
           pytest -q -m "not slow" "$GITHUB_WORKSPACE/tests" -p no:cacheprovider
       - uses: actions/upload-artifact@v4
-        with: {name: dist, path: dist/}
+        with: {name: dist-sdist, path: dist/}
+
+  wheels:
+    name: wheels (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-14, macos-15-intel, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pypa/cibuildwheel@v2.23
+        env:
+          CIBW_ARCHS_LINUX: ${{ matrix.os == 'ubuntu-24.04-arm' && 'aarch64' || 'x86_64' }}
+          CIBW_ARCHS_MACOS: ${{ matrix.os == 'macos-14' && 'arm64' || 'x86_64' }}
+      - run: pipx run twine check --strict wheelhouse/*.whl
+      - uses: actions/upload-artifact@v4
+        with: {name: "dist-wheels-${{ matrix.os }}", path: wheelhouse/*.whl}
 
   github-release:
-    needs: build
+    needs: [sdist, wheels]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
       - uses: actions/download-artifact@v4
-        with: {name: dist, path: dist/}
+        with: {pattern: "dist-*", path: dist/, merge-multiple: true}
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: dist/*
 
   pypi:
-    needs: build
+    needs: [sdist, wheels]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     environment: {name: pypi, url: "https://pypi.org/p/reguq"}
     permissions: {id-token: write}
     steps:
       - uses: actions/download-artifact@v4
-        with: {name: dist, path: dist/}
+        with: {pattern: "dist-*", path: dist/, merge-multiple: true}
       - uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,36 @@
+name: Notebook parity (Linux x86_64)
+
+# reguq.benchmark against the stored v2.0 Concrete notebook outputs, on the platform the notebooks
+# ran on (Kaggle: Linux x86_64, Python 3.13). On this platform the XGBoost, CatBoost,
+# GradientBoosting, NGBoost and TabNet checks switch from statistical to exact
+# (tests/parity/_parity_utils.py). Treeffuser, IBUG and the AutoSampler are vendored in reguq.
+# Manual only: the fast suite takes ~15 min, the slow one ~1 h.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slow:
+        description: "Also run the slow tests (NexCP-Full, MFCS-Full, CARD, ACP/HCM, layouts)"
+        type: boolean
+        default: false
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade pip
+      - name: CPU torch, pinned as on Kaggle
+        run: python -m pip install "torch==2.9.0" --index-url https://download.pytorch.org/whl/cpu
+      - name: reguq with the notebook-pinned backends
+        run: python -m pip install -e ".[benchmark,benchmark-torch,dev]" "mapie==0.6.0" "puncc==0.8.0"
+      - run: python -m pip list | grep -Ei "^(numpy|scikit-learn|lightgbm|xgboost|catboost|gpboost|ngboost|torch|pgbm|pytorch-tabnet2) "
+      - name: Fast parity suite
+        run: pytest -q -m "parity and not slow" tests/parity -rs
+      - name: Slow parity suite
+        if: ${{ inputs.slow }}
+        run: pytest -q -m "parity and slow" tests/parity -rs
