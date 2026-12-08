@@ -157,6 +157,9 @@ test-command = "python {project}/tools/check_wheel.py"
 
 [tool.cibuildwheel.linux]
 archs = ["x86_64", "aarch64"]
+# glibc 2.28 base (any Linux from 2018 on): numpy and scipy publish wheels for it, so the wheel test installs them
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
 
 [tool.cibuildwheel.macos]
 archs = ["arm64", "x86_64"]

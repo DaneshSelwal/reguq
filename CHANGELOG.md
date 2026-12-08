@@ -10,7 +10,7 @@ the changes complete the notebook reproduction in `reguq.benchmark` and the pack
 ### Added
 - `reguq.benchmark`, notebook 6: the notebook's own PGBM and TabNet sections (`_nb6_pgbm.py`, `_nb6_tabnet.py`).
 - `reguq.benchmark`, notebook 2: TabNet quantile regression, as notebook 2's TabNet cell.
-- Platform wheels for PyPI built with cibuildwheel (CPython 3.10-3.13; Linux x86_64 and aarch64, macOS arm64
+- Platform wheels for PyPI built with cibuildwheel (CPython 3.10-3.13; Linux x86_64 and aarch64 with glibc 2.28 or newer, macOS arm64
   and x86_64, Windows AMD64), so the vendored IBUG tree parsers are compiled for every platform.
 
 ### Fixed
