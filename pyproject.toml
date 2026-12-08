@@ -41,7 +41,7 @@ pgbm = ["pgbm>=2.2; python_version < '3.12'", "torch>=2.0"]  # pgbm supports Pyt
 tabnet = ["pytorch-tabnet>=4.1", "torch>=2.0"]
 qrf = ["quantile-forest>=1.3"]
 treeffuser = ["jaxtyping>=0.2.19", "einops>=0.8", "ml-collections>=0.1.1", "tqdm>=4.66", "lightgbm>=4.0"]  # Treeffuser itself is vendored (reguq._vendor)
-ibug = ["shapely>=2.0", "matplotlib>=3.7", "joblib>=1.3"]  # IBUG + uncertainty-toolbox are vendored
+ibug = ["shapely>=2.0", "matplotlib>=3.7", "joblib>=1.3", "tqdm>=4.66"]  # IBUG + uncertainty-toolbox are vendored
 mapie = ["mapie>=1.0"]
 puncc = ["puncc>=0.8"]
 tuning = ["optuna>=3.6", "optunahub>=0.1"]

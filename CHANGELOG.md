@@ -13,6 +13,12 @@ the changes complete the notebook reproduction in `reguq.benchmark` and the pack
 - Platform wheels for PyPI built with cibuildwheel (CPython 3.10-3.13; Linux x86_64 and aarch64, macOS arm64
   and x86_64, Windows AMD64), so the vendored IBUG tree parsers are compiled for every platform.
 
+### Fixed
+- The IBUG tree parsers are compiled from their Cython sources at build time. The shipped C sources had been
+  generated against a newer numpy and did not compile on every platform, so the 1.1.0 build silently left them
+  out; release wheels now fail if the extensions are missing.
+- The `ibug` extra now includes `tqdm`, which the vendored IBUG imports.
+
 ### Changed
 - `reguq.benchmark` runs each stage in its own process, as each notebook runs in its own kernel; this removes
   small GPBoost, CARD and torch differences caused by state shared between stages.
