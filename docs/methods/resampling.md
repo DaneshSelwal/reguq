@@ -43,3 +43,30 @@ is unlikely for \(B\ge 20\) and raises an error rather than being skipped silent
     The old "J+aB" used **in-bag** residuals, and the old "CV+" averaged each fold's interval end
     points. Neither is the named method (audit NX-3). The MAPIE-based "J+aB" was actually J-minmax-aB
     (audit MP-3).
+
+## Worked example: CV+ with 3 folds and 9 points
+
+The three fold models predict at a test point \(x\):
+\(\hat\mu_{-1}(x)=10\), \(\hat\mu_{-2}(x)=11\), \(\hat\mu_{-3}(x)=12\). The out-of-fold residuals are
+
+| Fold | \(R_i\) | \(\hat\mu_{-k}(x)+R_i\) | \(\hat\mu_{-k}(x)-R_i\) |
+|---|---|---|---|
+| 1 | 1, 2, 1 | 11, 12, 11 | 9, 8, 9 |
+| 2 | 2, 3, 1 | 13, 14, 12 | 9, 8, 10 |
+| 3 | 1, 1, 2 | 13, 13, 14 | 11, 11, 10 |
+
+With \(n=9\) and \(\alpha=0.1\):
+
+* upper end: the \(\lceil0.9\times10\rceil=9\)th smallest of the nine upper values
+  (11, 11, 12, 12, 13, 13, 13, 14, 14), which is 14;
+* lower end: the \(\lfloor0.1\times10\rfloor=1\)st smallest of the lower values
+  (8, 8, 9, 9, 9, 10, 10, 11, 11), which is 8.
+
+So \(\hat C^+(x)=[8,\ 14]\). The worst-case CV+ bound is
+\(1-2\alpha-\min\{\tfrac{2(1-1/3)}{9/3+1},\tfrac{1-3/9}{3+1}\}=0.8-\min\{0.333,0.167\}=0.633\). In
+practice coverage is close to 0.9.
+
+**Out-of-bag models in J+aB.** For large \(n\), a point is left out of a bootstrap sample with
+probability \((1-1/n)^n\approx e^{-1}=0.368\). With \(B=20\) bags, each point has about
+\(20\times0.368\approx7.4\) out-of-bag models. The chance that a point is in all 20 bags is
+\(0.632^{20}\approx10^{-4}\), which is why reguq raises an error instead of silently skipping it.

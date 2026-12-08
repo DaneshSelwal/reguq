@@ -59,3 +59,24 @@ All reguq estimators take `(X, y)` in `fit` and split them themselves with `regu
 - `time_ordered=True` takes the **last** `calib_size` share, with no shuffling.
 
 The test set is never used for calibration, early stopping or tuning.
+
+## Worked examples
+
+**The conformal rank.** With \(n=99\) calibration scores and \(\alpha=0.1\),
+\(k=\lceil 100\times0.9\rceil=90\): \(\hat q\) is the 90th smallest score. `np.quantile(scores, 0.9)`
+would instead interpolate at position \(0.9\times98=88.2\), between the 89th and 90th smallest. That
+value is never larger, and is usually smaller, so the interval is narrower than the guarantee allows.
+
+**When \(\hat q=+\infty\).** With \(n=8\) scores and \(\alpha=0.1\), \(k=\lceil 9\times0.9\rceil=9>8\).
+No finite score is large enough, and `conformal_quantile` returns \(+\infty\). At least
+\(n=9\) scores are needed for \(\alpha=0.1\).
+
+**Weighted quantile.** Four scores \(S=(1,2,3,4)\) with equal weights \(w_i=1\) and \(w_{n+1}=1\)
+each get normalized weight \(\tilde w=1/5=0.2\). The cumulative weights are 0.2, 0.4, 0.6 and 0.8,
+and the \(+\infty\) point brings the total to 1.0.
+
+* At \(\alpha=0.25\) the cumulative weight must reach 0.75. It first does at \(S=4\), so \(\hat q=4\).
+* At \(\alpha=0.1\) it must reach 0.9. Only the \(+\infty\) mass gets there, so \(\hat q=+\infty\).
+
+Without the \(+\infty\) mass the weights would be 0.25 each, and \(\hat q=4\) at \(\alpha=0.1\).
+That interval is too narrow.

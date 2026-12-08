@@ -57,3 +57,22 @@ literature: it is not proper, and its value depends on the arbitrary η.
 ## Point
 
 `rmse`, `mae`, `r2`, `bias`, and `point_report`, which returns all four.
+
+## Worked examples
+
+**Interval score**, at \(\alpha=0.1\), for the interval \([30,\ 40]\):
+
+* \(y=35\) (inside): \(\mathrm{IS}=10\);
+* \(y=43\) (3 above): \(\mathrm{IS}=10+\tfrac{2}{0.1}\times3=70\).
+
+A miss is charged \(2/\alpha=20\) per unit, so a narrow interval that misses often scores worse than
+a slightly wider one that covers.
+
+**CWC.** With PINAW 0.20 and PICP 0.85, the coverage shortfall is 0.05 below 0.90, so
+\(\text{CWC}=0.20\times(1+e^{-50\times(-0.05)})=0.20\times(1+12.18)=2.64\). At PICP 0.90 or above it is
+just 0.20. The jump depends entirely on η = 50.
+
+**CRPS from samples.** Samples \(\{1,2,3\}\), \(y=2.5\):
+\(\mathbb E|X-y|=(1.5+0.5+0.5)/3=0.833\). The sum of \(|X-X'|\) over all 9 ordered pairs is 8, so
+\(\tfrac12\mathbb E|X-X'|=\tfrac12\times8/9=0.444\), and \(\mathrm{CRPS}=0.389\). With `fair=True` the
+denominator is \(m(m-1)=6\): \(\tfrac12\times8/6=0.667\), and \(\mathrm{CRPS}=0.167\).

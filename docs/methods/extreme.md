@@ -41,3 +41,26 @@ on held-out data.
 !!! danger "v1.2 notebook error"
     The old code used \(u+\frac{\sigma}{\xi}\big((n/(n\alpha))^{\xi}-1\big)\). This drops the factor
     \(N_u/n\) and gave interval widths up to \(1.8\times10^{6}\) (audit NX-10).
+
+## Worked example
+
+Take \(n=200\) calibration scores. The 0.9 quantile is \(u=6.0\), so \(N_u=20\) scores exceed it.
+The GPD fit to the 20 exceedances gives \(\xi=0.1\) and \(\sigma=2.0\).
+
+**α = 0.01.** \(n\alpha/N_u=2/20=0.1\) and \(0.1^{-0.1}=1.259\):
+
+\[
+\hat q=6.0+\frac{2.0}{0.1}\,(1.259-1)=6.0+5.18=11.18 .
+\]
+
+The ordinary conformal quantile would be the \(\lceil201\times0.99\rceil=199\)th of 200 scores,
+the second largest. That rests on just two points, so it is very noisy.
+
+**α = 0.002.** Now \(k=\lceil201\times0.998\rceil=201>200\), so the conformal quantile is
+\(+\infty\). The GPD still extrapolates: \(0.4/20=0.02\), \(0.02^{-0.1}=1.479\), and
+\(\hat q=6.0+20\times0.479=15.58\).
+
+**ξ = 0 (exponential tail).** At α = 0.01, \(\hat q=6.0-2.0\log0.1=6.0+4.61=10.61\).
+
+**Fallback.** At α = 0.2, \(\alpha\ge N_u/n=0.1\), so the target lies below \(u\) and the ordinary
+conformal quantile is used.

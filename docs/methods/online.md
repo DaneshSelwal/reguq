@@ -73,3 +73,26 @@ A weighted conformal quantile with geometric weights over the growing history of
     The old SF-OGD had the wrong gradient sign and updated with \(y_t\) before predicting \(t\). The old
     "FACI" picked its window using a loss that included \(y_t\). The old "SAOCP" was a fixed 500-point
     window, and ACI was never implemented (audit NX-4 to NX-8).
+
+## Worked examples
+
+**ACI.** Start at \(\alpha_1=0.1\) with \(\gamma=0.005\).
+
+* After a miss: \(\alpha_{t+1}=\alpha_t+0.005(0.1-1)=\alpha_t-0.0045\). A higher quantile of past
+  scores is used, so the next interval is wider.
+* After a hit: \(\alpha_{t+1}=\alpha_t+0.0005\). The next interval is slightly narrower.
+
+Over 100 steps with 10 misses, \(\alpha_t\) changes by \(90\times0.0005-10\times0.0045=0\). A 10%
+miss rate is the only one that leaves \(\alpha_t\) where it started. With 20 misses \(\alpha_t\) falls
+by 0.05, and the intervals widen until misses become rarer.
+
+**SF-OGD.** Suppose the largest calibration score is 8, so \(D=\sqrt3\times8=13.86\), and
+\(q_1=5\) with \(\alpha=0.1\).
+
+1. Step 1 is a miss: \(g_1=0.1-1=-0.9\). The step size is
+   \(D/\sqrt{3\times0.81}=13.86/1.559=8.89\), so \(q_2=5+8.89\times0.9=13.0\).
+2. Step 2 is a hit: \(g_2=0.1\). The step size is \(13.86/\sqrt{3\times0.82}=8.84\), so
+   \(q_3=13.0-0.88=12.12\).
+
+The sum of squared gradients in the denominator grows over time, so the steps shrink. No learning rate
+has to be chosen, because \(D\) carries the units of the scores.

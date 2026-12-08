@@ -88,6 +88,7 @@ nav:
       - reguq.reporting: api/reporting.md
   - Audit of v1.2 notebooks: audit/notebooks-v1.2.md
   - Bibliography: bibliography.md
+  - Authors: authors.md
   - Credits and licenses: credits.md
   - Changelog: changelog.md
   - Contributing: contributing.md

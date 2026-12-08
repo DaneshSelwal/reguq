@@ -60,3 +60,23 @@ An sklearn-compatible wrapper around `pytorch-tabnet` (Arik & Pfister 2021). Wit
 trains on the pinball loss. Early stopping uses a **held-out** validation split (`val_size`,
 time-ordered if requested) with the pinball metric. The v1.2 notebook early-stopped on the training
 MSE (audit Q3).
+
+## Worked examples
+
+**Pinball loss.** True value \(y=10\), \(\tau=0.95\):
+
+* prediction 12: \(u=-2\), loss \(\max\{0.95\times(-2),\ -0.05\times(-2)\}=0.1\);
+* prediction 8: \(u=2\), loss \(\max\{1.9,\ -0.1\}=1.9\).
+
+Predicting too low costs 19 times as much, so the fitted model settles where only 5% of points lie
+above it.
+
+**Rearrangement.** Five separately fitted models predict, at one \(x\):
+
+| τ | 0.05 | 0.25 | 0.50 | 0.75 | 0.95 |
+|---|--:|--:|--:|--:|--:|
+| raw \(\hat q_\tau(x)\) | 29.4 | 28.9 | 36.1 | 38.8 | 43.0 |
+| sorted \(\tilde q_\tau(x)\) | 28.9 | 29.4 | 36.1 | 38.8 | 43.0 |
+
+This \(x\) counts toward `crossing_rate`. With \(\alpha=0.1\), `predict_interval` returns
+\([\tilde q_{0.05},\ \tilde q_{0.95}]=[28.9,\ 43.0]\).

@@ -51,3 +51,27 @@ two ways:
     The old AlphaNet/ACP ignored the target α, and its λ was not scaled to the target. With widths of
     about 600 target units against λ = 20, α̃ always moved to its upper clip of 1. A sigmoid near 0 also
     made the denominator negative and blew up the width (audit NX-11, ACP-1 to ACP-4).
+
+## Worked example
+
+Take \(n=100\) calibration scores whose leave-one-out sums average \(\bar T=280\).
+
+**Default λ.** For \(\alpha=0.1\),
+\(\lambda_\alpha=2\bar Tn/(n\alpha-1)^2=2\times280\times100/9^2=56000/81=691.4\). Then
+\(\tilde\alpha^\star=(1+\sqrt{56000/691.4})/100=(1+9)/100=0.1\), as intended.
+
+**Larger λ (misses cost more).** With \(\lambda=2000\),
+\(\sqrt{56000/2000}=\sqrt{28}=5.29\) and \(\tilde\alpha^\star=6.29/100=0.063\). The policy asks for
+about 94% coverage instead of 90%.
+
+**Widths.** With \(\sum_iS_i=280\) the half-width is \(280/((n+1)\tilde\alpha-1)\):
+
+| \(\tilde\alpha\) | Half-width | Width |
+|--:|--:|--:|
+| 0.100 | 280 / 9.10 = 30.8 | 61.5 |
+| 0.063 | 280 / 5.36 = 52.2 | 104.5 |
+
+The mean score is 2.8, so a 90% split-conformal radius would typically be around 5 to 6. The
+e-value bound is much wider, because it uses the sum of the scores (a Markov-type bound) rather than
+an order statistic. Its target coverage is therefore conservative, and the realized coverage is usually
+well above \(1-\tilde\alpha\).

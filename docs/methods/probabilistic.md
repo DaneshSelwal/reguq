@@ -94,3 +94,19 @@ Beltran-Velez et al. (2024). A conditional score-based diffusion whose score fun
 by gradient-boosted trees. reguq wraps the `treeffuser` package's `sample(X, n_samples, n_steps)`
 and returns a `SamplePrediction`. It has its **own** hyper-parameters (`treeffuser_params`). Feeding
 it the point model's parameters is what made the v1.2 results degenerate (audit P4).
+
+## Worked examples
+
+**IBUG.** The \(k\) training points with the highest affinity to \(x\) have targets with standard
+deviation 2.0. With multiplicative calibration \(\gamma=1.2\) and \(\delta=0.1\),
+\(\sigma=1.2\times2.0+0.1=2.5\). For \(\hat\mu(x)=36\), the 90% interval is
+\(36\pm1.645\times2.5=[31.89,\ 40.11]\). Taking the square root of 2.5 by mistake, as the v1.2
+notebook did, gives \(\sigma=1.58\) and an interval 37% narrower.
+
+**CARD forward process.** With \(y_0=40\), \(f_\phi(x)=36\), \(\bar\alpha_t=0.25\) and \(\epsilon=0.4\):
+\(y_t=0.5\times40+0.5\times36+\sqrt{0.75}\times0.4=38.35\). The clean part sits halfway between the
+truth and the prior mean. At \(t=T\) (\(\bar\alpha_T\approx4\times10^{-5}\)) it sits on \(f_\phi(x)\).
+
+**HCM.** For \(D=2\), \(\hat R=4.2\) and \(\hat d=(0.6,0.6)\): \(\|\hat d\|^2=0.72\), so
+\(\hat\sigma^2=4.2^2\times|0.72-1|/1=4.94\) and \(\hat\sigma=2.22\). For a confident direction,
+\(\hat d=(0.7,0.7)\), \(\|\hat d\|^2=0.98\), so \(\hat\sigma=4.2\times\sqrt{0.02}=0.59\).
