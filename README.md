@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/reguq.png" width="380" alt="reguq"></p>
+
 # reguq: regression uncertainty quantification with tested guarantees
 
 [![Website](https://img.shields.io/badge/website-documentation-3f51b5)](https://daneshselwal.github.io/reguq/)

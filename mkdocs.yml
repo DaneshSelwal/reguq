@@ -13,6 +13,8 @@ copyright: Copyright &copy; 2026 Danesh Selwal — MIT License
 
 theme:
   name: material
+  logo: assets/reguq-icon.png
+  favicon: assets/reguq-icon.png
   custom_dir: overrides
   language: en
   features:

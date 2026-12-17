@@ -6,6 +6,8 @@ description: >-
   and probabilistic models, each implemented as its paper defines it and checked by Monte-Carlo tests.
 ---
 
+<p align="center"><img src="assets/reguq.png" width="380" alt="reguq"></p>
+
 # reguq
 
 **Regression uncertainty quantification with tested guarantees.** `reguq` is a Python library that turns any
