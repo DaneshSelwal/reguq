@@ -72,6 +72,9 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 
+hooks:
+  - tools/docs_math_hook.py  # docstring maths (:math:, .. math::) -> MathJax
+
 plugins:
   - search
   - mkdocstrings:

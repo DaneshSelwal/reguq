@@ -64,8 +64,8 @@ def interval_score(
     r"""Winkler / interval score (Gneiting & Raftery 2007, eq. 43). Lower is better.
 
     .. math::
-        IS_\alpha(l, u; y) = (u - l) + \tfrac{2}{\alpha}(l - y)\mathbb 1\{y < l\}
-                                     + \tfrac{2}{\alpha}(y - u)\mathbb 1\{y > u\}
+        IS_\alpha(l, u; y) = (u - l) + \tfrac{2}{\alpha}(l - y)\mathbb 1\lbrace y < l\rbrace
+                                     + \tfrac{2}{\alpha}(y - u)\mathbb 1\lbrace y > u\rbrace
 
     It is a proper scoring rule for the central ``1 - alpha`` interval.
     """
@@ -87,7 +87,7 @@ def coverage_width_criterion(
 
     .. math::
         CWC = PINAW\,\big(1 + \gamma\, e^{-\eta (PICP - \mu)}\big),\quad
-        \mu = 1-\alpha,\; \gamma = \mathbb 1\{PICP < \mu\}
+        \mu = 1-\alpha,\; \gamma = \mathbb 1\lbrace PICP < \mu\rbrace
 
     Note: CWC is not a proper scoring rule; prefer :func:`interval_score`
     for ranking methods. It is provided for comparability with the literature.
