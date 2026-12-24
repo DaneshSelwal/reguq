@@ -50,7 +50,7 @@ On its own this gives **no coverage guarantee**. For one, wrap the base estimato
 ## Quantile regression forest: `QuantileForestRegressor`
 
 Meinshausen (2006). One random forest gives the conditional distribution as weights on training
-targets: \(\hat F(y\mid x)=\sum_i w_i(x)\mathbb 1\{Y_i\le y\}\), where \(w_i(x)\) averages over trees
+targets: \(\hat F(y\mid x)=\sum_i w_i(x)\mathbf 1\{Y_i\le y\}\), where \(w_i(x)\) averages over trees
 the share of \(x\)'s leaf that point \(i\) occupies. Quantiles are read from \(\hat F\). This uses the
 `quantile-forest` package. It is not the spread of tree means, which was the error in reguq 0.2.
 

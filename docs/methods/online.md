@@ -2,7 +2,7 @@
 
 The setting: at each time \(t\) we output an interval \(\hat C_t=[\hat\mu(x_t)-q_t,\ \hat\mu(x_t)+q_t]\),
 then observe \(y_t\) and the score \(s_t=|y_t-\hat\mu(x_t)|\). Let
-\(\mathrm{err}_t=\mathbb 1\{s_t>q_t\}\). No assumption is made about how the data are generated.
+\(\mathrm{err}_t=\mathbf 1\{s_t>q_t\}\). No assumption is made about how the data are generated.
 
 `OnlineConformalRegressor(estimator, method=…, alpha=…)` fits \(\hat\mu\) on the proper training part,
 seeds the tracker with the calibration scores, and then runs on the test sequence:
@@ -50,7 +50,7 @@ Bhatnagar et al. (2023). Online gradient descent on the pinball loss of \(q_t\) 
 scale-free step:
 
 \[
-g_t=\alpha-\mathbb 1\{s_t>q_t\}\ (\text{sub-gradient of the pinball loss in } q),\qquad
+g_t=\alpha-\mathbf 1\{s_t>q_t\}\ (\text{sub-gradient of the pinball loss in } q),\qquad
 q_{t+1}=\max\Big(0,\ q_t-\frac{D}{\sqrt{3\sum_{\tau\le t}g_\tau^2}}\,g_t\Big),
 \]
 
