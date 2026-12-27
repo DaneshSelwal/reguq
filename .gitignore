@@ -28,6 +28,6 @@ htmlcov/
 # Pipeline results (keep out of the repo; publish via Kaggle/releases)
 results/
 
-# run leftovers (benchmark / notebook ports write these to the working directory)
+# run leftovers (CatBoost and notebooks write these to the working directory)
 catboost_info/
 /*.png

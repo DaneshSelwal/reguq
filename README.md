@@ -54,21 +54,19 @@ For time series pass `time_ordered=True`; the online methods are strictly causal
 
 ```text
 src/reguq/          the library: conformal, quantile, probabilistic, metrics, splits, models, tuning,
-                    pipeline (reguq-run), benchmark (notebook reproduction), _vendor (third-party code)
-tests/              unit, statistical (Monte-Carlo coverage) and parity tests
+                    pipeline (reguq-run), _vendor (third-party code)
+tests/              unit and statistical (Monte-Carlo coverage) tests
 examples/           quick start script and the sediment-load use-case notebook
 docs/               website source (MkDocs), audit of the v1.2 notebooks
 tools/              figure script of the documentation
 ```
 
-## Reproducing the benchmark study
+## Benchmark study
 
-`python -m reguq.benchmark DATA_DIR OUT_DIR` runs the eight notebooks of the
-[Regression Uncertainty Quantification Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark) on any
-dataset and writes the same Excel workbooks
-([guide](https://daneshselwal.github.io/reguq/guide/benchmark/)).
+The notebooks that compare these methods on real datasets are in a separate repository:
+[Regression Uncertainty Quantification Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark).
 
-## Version 1.1.1
+## Version 1.2.0
 
 Version 1.x replaces the 0.2 code, whose methods had the problems documented in the
 [audit of the v1.2 notebooks](docs/audit/notebooks-v1.2.md). Release notes: [CHANGELOG.md](CHANGELOG.md).

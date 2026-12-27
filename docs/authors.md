@@ -14,7 +14,7 @@ their tests, and decides what each release contains.
 Contributed under Danesh Selwal's direction, with the Claude Opus models in Claude Code:
 
 * audited the v1.2 notebooks ([audit](audit/notebooks-v1.2.md)) and ported the methods into tested estimators;
-* wrote tests, the benchmark-reproduction tooling and documentation, including the worked examples on the
+* wrote tests and documentation, including the worked examples on the
   method pages.
 
 Every change was reviewed by the author. The methods themselves are the work of the authors cited in the

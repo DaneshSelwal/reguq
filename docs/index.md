@@ -79,11 +79,10 @@ which kind of data.
 * **Light core.** `import reguq` loads only numpy, scipy, pandas and scikit-learn. Each backend (LightGBM, torch, …) is
   an optional extra, imported only when used.
 
-## Reproducing the benchmark study
+## Benchmark study
 
-`python -m reguq.benchmark DATA_DIR OUT_DIR` runs the eight notebooks of the
-[Regression Uncertainty Quantification Benchmark](https://daneshselwal.github.io/Regression-UQ-Benchmark/) on any
-dataset and writes the same Excel workbooks. See [Reproducing the benchmark notebooks](guide/benchmark.md).
+The notebooks that compare these methods on real datasets are in a separate project:
+[Regression Uncertainty Quantification Benchmark](https://daneshselwal.github.io/Regression-UQ-Benchmark/).
 
 ## Why a rewrite
 
