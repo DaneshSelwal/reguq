@@ -24,14 +24,12 @@ install.
 | `boosting` | lightgbm, xgboost, catboost | boosted base models and quantile objectives |
 | `gpboost` | gpboost | GPBoost base model |
 | `ngboost` | ngboost | `NGBoostRegressor` |
-| `pgbm` | pgbm, torch | `PGBMRegressor` (**Python ≤ 3.11** and **scikit-learn < 1.9**: pgbm 2.x does not support newer versions; `reguq[benchmark]` pins compatible ones) |
+| `pgbm` | pgbm, torch | `PGBMRegressor` (**Python ≤ 3.11** and **scikit-learn < 1.9**: pgbm 2.x does not support newer versions) |
 | `torch` | torch | `CARDRegressor`, `HCMRegressor`, ACP with `policy="mlp"` |
 | `tabnet` | pytorch-tabnet, torch | `TabNetRegressor` |
 | `qrf` | quantile-forest | `QuantileForestRegressor` (install a quantile-forest release built for your scikit-learn; 1.5 needs scikit-learn ≥ 1.9) |
 | `treeffuser` | jaxtyping, einops, ml-collections, tqdm, lightgbm | `TreeffuserRegressor` (Treeffuser itself is included in reguq) |
 | `ibug` | shapely, matplotlib, joblib | IBUG (included in reguq; its C extension is compiled at install time) |
-| `benchmark` | the v2.0 notebooks' exact versions of numpy, scikit-learn, the boosting libraries, optuna, interpret, … | [reproducing the benchmark notebooks](benchmark.md) |
-| `benchmark-torch` | torch 2.9.0, pgbm 2.2.0, pytorch-tabnet2 4.5.3 | the torch-based notebook stages (CARD, ACP, HCM, AlphaNet, PGBM, TabNet) |
 | `tuning` | optuna, optunahub | `reguq.tuning`, pipeline tuning |
 | `report` | matplotlib, openpyxl, XlsxWriter, PyYAML | `reguq.reporting`, YAML configs |
 | `mapie`, `puncc` | mapie, puncc | cross-checking against other libraries |

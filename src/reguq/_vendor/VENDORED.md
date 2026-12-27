@@ -7,6 +7,9 @@ belongs to the original authors. The only edits are import paths (`treeffuser.x`
 load without the originals installed. Generated `.html` reports, build scripts, and compiled `.so`
 files were not copied.
 
+Since reguq 1.2.0 the code that re-ran the notebooks is no longer in the library. `TreeffuserRegressor` uses
+`treeffuser/`; the other directories are kept as they were, and reguq's own estimators do not import them.
+
 | Directory | Upstream | Version | License | Authors | Used by |
 |---|---|---|---|---|---|
 | `optunahub_auto_sampler/` | [optuna/optunahub-registry](https://github.com/optuna/optunahub-registry), `package/samplers/auto_sampler` | commit `c6f1e05ed35460fadbaee21c7f7f2d9e53448db8` (2026-09-08), the latest change before notebook 1's Kaggle run on 2026-11-22 | MIT | Preferred Networks, Inc. | notebook 1 (`optunahub.load_module("samplers/auto_sampler")`, served by `optunahub_shim.py`) |

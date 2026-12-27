@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-27
+
+Fixes and clean-up: the code that re-ran the old benchmark notebooks is no longer part of the library. The
+estimators, metrics, tuning and pipeline are unchanged and give the same results as 1.1.1.
+
+### Removed
+- `reguq.benchmark` and everything in it. `import reguq.benchmark` and `python -m reguq.benchmark` no longer work.
+- The `reguq-benchmark` command.
+- The extras `reguq[benchmark]` and `reguq[benchmark-torch]`. Use `reguq[all]`, or the extra for each backend you need.
+- The notebook comparison tests (`tests/parity`), their workflow and the benchmark guide page.
+
+If you need any of these, stay on 1.1.1 (`pip install "reguq==1.1.1"`). The notebooks themselves are in
+[Regression-UQ-Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark).
+
+### Fixed
+- The third-party notices list the versions reguq itself asks for, not the versions pinned for the notebooks.
+
 ## [1.1.1] - 2026-12-08
 
 First release on PyPI (`pip install reguq`). The estimators, metrics and pipeline are unchanged from 1.1.0;

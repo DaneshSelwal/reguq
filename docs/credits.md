@@ -21,50 +21,38 @@ The Apache-2.0 license of IBUG requires modified files to carry a notice of the 
 change is the import paths in `ibug/classes.py` (`uncertainty_toolbox` became
 `reguq._vendor.uncertainty_toolbox`). It is recorded in `VENDORED.md` and in this file.
 
-## 2. Behaviour re-implemented in reguq
+## 2. Dependencies (installed by pip, not included)
 
-`reguq.benchmark.nb5` reproduces the interval computations of these libraries, so that notebook 5's
-outputs can be regenerated without them installed. It was written from their documented behaviour
-and source, and no code was copied:
+reguq uses these packages. The first four are always installed; the others come with the optional extras.
 
-| Library | Version reproduced | License | Authors |
-|---|---|---|---|
-| MAPIE (`MapieRegressor`, `Subsample`) | 0.6.0 | BSD-3-Clause | MAPIE contributors (scikit-learn-contrib; Quantmetry / Capgemini Invent) |
-| PUNCC (`SplitCP`, `CVPlus`, `CQR`) | 0.8.0 | MIT | DEEL / IRT Saint Exupéry |
-
-## 3. Dependencies (installed by pip, not included)
-
-reguq imports these packages. Its `benchmark` extras pin them to the versions the v2.0 notebooks ran
-with.
-
-| Package | Version pinned by `reguq[benchmark]` | License |
+| Package | Version required by reguq | License |
 |---|---|---|
-| NumPy | 2.1.3 | BSD-3-Clause |
-| SciPy | 1.15.3 | BSD-3-Clause |
-| pandas | 2.2.3 | BSD-3-Clause |
-| scikit-learn | 1.6.1 | BSD-3-Clause |
-| LightGBM | 4.6.0 | MIT |
-| XGBoost | 3.1.2 | Apache-2.0 |
-| CatBoost | 1.2.8 | Apache-2.0 |
-| GPBoost | 1.6.1 | Apache-2.0 (includes LightGBM code, MIT) |
-| NGBoost | 0.5.8 | Apache-2.0 |
-| PyTorch | 2.9.0 | BSD-3-Clause |
-| PGBM | 2.2.0 | Apache-2.0 |
-| pytorch-tabnet2 (TabNet) | 4.5.3 | MIT |
-| Optuna | 4.6.0 | MIT |
-| cmaes | 0.12.0 | MIT |
-| InterpretML (`interpret`) | 0.7.4 | MIT |
-| LIME | 0.2.0.1 | BSD-2-Clause |
-| properscoring | 0.1 | Apache-2.0 |
-| seaborn | 0.13.2 | BSD-3-Clause |
-| matplotlib | >=3.8 | Matplotlib License (PSF-based) |
+| NumPy | >=1.24 | BSD-3-Clause |
+| SciPy | >=1.10 | BSD-3-Clause |
+| pandas | >=2.0 | BSD-3-Clause |
+| scikit-learn | >=1.3 | BSD-3-Clause |
+| LightGBM | >=4.0 | MIT |
+| XGBoost | >=2.0 | Apache-2.0 |
+| CatBoost | >=1.2 | Apache-2.0 |
+| GPBoost | >=1.5 | Apache-2.0 (includes LightGBM code, MIT) |
+| NGBoost | >=0.5 | Apache-2.0 |
+| PyTorch | >=2.0 | BSD-3-Clause |
+| PGBM | >=2.2 | Apache-2.0 |
+| pytorch-tabnet (TabNet) | >=4.1 | MIT |
+| MAPIE | >=1.0 | BSD-3-Clause |
+| PUNCC | >=0.8 | MIT |
+| Optuna | >=3.6 | MIT |
+| LIME | >=0.2 | BSD-2-Clause |
+| matplotlib | >=3.7 | Matplotlib License (PSF-based) |
 | openpyxl | >=3.1 | MIT |
 | XlsxWriter | >=3.1 | BSD-2-Clause |
-| jaxtyping, einops | latest | MIT |
-| ml-collections | latest | Apache-2.0 |
-| tqdm | latest | MPL-2.0 and MIT |
-| shapely | latest | BSD-3-Clause |
-| joblib | latest | BSD-3-Clause |
+| jaxtyping | >=0.2.19 | MIT |
+| einops | >=0.8 | MIT |
+| ml-collections | >=0.1.1 | Apache-2.0 |
+| tqdm | >=4.66 | MPL-2.0 and MIT |
+| shapely | >=2.0 | BSD-3-Clause |
+| joblib | >=1.3 | BSD-3-Clause |
 
 These licenses come from each package's installed metadata (`importlib.metadata`), checked on
-2026-11-29. Each package's own repository is the authoritative source.
+2026-11-29; those of pytorch-tabnet, MAPIE and PUNCC come from their PyPI or GitHub pages, checked on
+2026-12-27. Each package's own repository is the authoritative source.
