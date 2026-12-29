@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Every dependency has an upper version limit, so pip does not install a release that was not tested (NumPy stays
+  below 2.6).
+- Dr. Mahesh Pal is listed as co-author.
+
+### Fixed
+- A type check message with NumPy 2.6 in the online conformal code. Results are unchanged.
+
 ## [1.2.0] - 2026-12-27
 
 Fixes and clean-up: the code that re-ran the old benchmark notebooks is no longer part of the library. The

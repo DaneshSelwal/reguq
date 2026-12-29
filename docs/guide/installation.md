@@ -19,6 +19,9 @@ The core install has four dependencies (numpy, scipy, pandas, scikit-learn). Eve
 optional. If an estimator needs a missing backend, it raises an `ImportError` that names the extra to
 install.
 
+Each dependency also has an upper version limit: the newest release series that passed the tests. pip therefore does
+not install a newer, untested version. The limits are raised after the tests pass with it.
+
 | Extra | Installs | Needed for |
 |---|---|---|
 | `boosting` | lightgbm, xgboost, catboost | boosted base models and quantile objectives |
