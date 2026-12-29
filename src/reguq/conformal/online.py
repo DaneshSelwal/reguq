@@ -240,7 +240,7 @@ class SAOCP(OnlineTracker):
         self.experts: dict[int, _SAOCPExpert] = {}
 
     def _p(self) -> dict[int, float]:
-        prior = {t: 1.0 / (t**2 * (1 + np.floor(np.log2(t)))) for t in self.experts}
+        prior = {t: 1.0 / float(t**2 * (1 + np.floor(np.log2(t)))) for t in self.experts}
         z = sum(prior.values())
         prior = {t: v / z for t, v in prior.items()}
         p = {t: prior[t] * max(0.0, e.w) for t, e in self.experts.items()}
