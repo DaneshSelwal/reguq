@@ -9,7 +9,7 @@ description = "Regression uncertainty quantification: conformal prediction, quan
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Danesh Selwal" }]
+authors = [{ name = "Danesh Selwal" }, { name = "Mahesh Pal" }]
 keywords = ["uncertainty quantification", "conformal prediction", "quantile regression", "probabilistic regression", "prediction intervals"]
 classifiers = [
   "Development Status :: 3 - Alpha",

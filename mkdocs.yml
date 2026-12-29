@@ -4,12 +4,12 @@ site_description: >-
   regressor into one that returns prediction intervals or predictive distributions, with conformal
   prediction (split, CQR, CV+, jackknife+, NexCP, ACI, DtACI, SF-OGD, SAOCP), quantile regression and
   probabilistic models (NGBoost, PGBM, IBUG, CARD, HCM, Treeffuser), each checked by Monte-Carlo tests.
-site_author: Danesh Selwal
+site_author: Danesh Selwal, Mahesh Pal
 site_url: https://daneshselwal.github.io/reguq/
 repo_url: https://github.com/DaneshSelwal/reguq
 repo_name: DaneshSelwal/reguq
 edit_uri: edit/v1.1.0/docs/
-copyright: Copyright &copy; 2026 Danesh Selwal — MIT License
+copyright: Copyright &copy; 2026 Danesh Selwal and Mahesh Pal — MIT License
 
 theme:
   name: material
