@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Every dependency has an upper version limit, so pip does not install a release that was not tested (NumPy stays
   below 2.6).
-- `reguq[pgbm]` and `reguq[all]` install NumPy 1 and scikit-learn below 1.9 on Python 3.10 and 3.11,
+- `reguq[pgbm]` and `reguq[all]` install NumPy 1 and scikit-learn below 1.7 on Python 3.10 and 3.11,
   because pgbm does not load with newer versions.
 - Dr. Mahesh Pal is listed as co-author.
 
