@@ -2,7 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.2.1] - 2026-12-31
+
+Fixes to the install limits and links. The methods and their results are unchanged from 1.2.0.
 
 ### Changed
 - Every dependency has an upper version limit, so pip does not install a release that was not tested (NumPy stays
@@ -10,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - `reguq[pgbm]` and `reguq[all]` install NumPy 1 and scikit-learn below 1.7 on Python 3.10 and 3.11,
   because pgbm does not load with newer versions.
 - Dr. Mahesh Pal is listed as co-author.
+- Links to the benchmark notebooks use the repository's new name, `Regression_Uncertainty_Quantification_Analysis`.
 
 ### Fixed
 - A type check message with NumPy 2.6 in the online conformal code. Results are unchanged.
@@ -26,7 +29,7 @@ estimators, metrics, tuning and pipeline are unchanged and give the same results
 - The notebook comparison tests (`tests/parity`), their workflow and the benchmark guide page.
 
 If you need any of these, stay on 1.1.1 (`pip install "reguq==1.1.1"`). The notebooks themselves are in
-[Regression-UQ-Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark).
+[Regression_Uncertainty_Quantification_Analysis](https://github.com/DaneshSelwal/Regression_Uncertainty_Quantification_Analysis).
 
 ### Fixed
 - The third-party notices list the versions reguq itself asks for, not the versions pinned for the notebooks.
