@@ -82,7 +82,7 @@ which kind of data.
 ## Benchmark study
 
 The notebooks that compare these methods on real datasets are in a separate project:
-[Regression Uncertainty Quantification Benchmark](https://daneshselwal.github.io/Regression-UQ-Benchmark/).
+[Regression Uncertainty Quantification Analysis](https://daneshselwal.github.io/Regression_Uncertainty_Quantification_Analysis/).
 
 ## Why a rewrite
 

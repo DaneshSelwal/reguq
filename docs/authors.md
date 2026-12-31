@@ -3,7 +3,7 @@
 ## Danesh Selwal
 
 Principal author and maintainer of reguq. Designed the package from the regression uncertainty-quantification benchmark
-([Regression-UQ-Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark)), chose the methods and
+([Regression_Uncertainty_Quantification_Analysis](https://github.com/DaneshSelwal/Regression_Uncertainty_Quantification_Analysis)), chose the methods and
 their tests, and decides what each release contains.
 
 * GitHub: [DaneshSelwal](https://github.com/DaneshSelwal)

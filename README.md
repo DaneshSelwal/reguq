@@ -64,9 +64,9 @@ tools/              figure script of the documentation
 ## Benchmark study
 
 The notebooks that compare these methods on real datasets are in a separate repository:
-[Regression Uncertainty Quantification Benchmark](https://github.com/DaneshSelwal/Regression-UQ-Benchmark).
+[Regression Uncertainty Quantification Analysis](https://github.com/DaneshSelwal/Regression_Uncertainty_Quantification_Analysis).
 
-## Version 1.2.0
+## Version 1.2.1
 
 Version 1.x replaces the 0.2 code, whose methods had the problems documented in the
 [audit of the v1.2 notebooks](docs/audit/notebooks-v1.2.md). Release notes: [CHANGELOG.md](CHANGELOG.md).
